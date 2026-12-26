@@ -1,48 +1,48 @@
 {
- "updated_at": "2026-12-26T22:26+09:00",
+ "updated_at": "2026-12-26T22:49+09:00",
  "scores_checked": "2026-12-26",
  "stores": [
   {
    "name": "HP",
    "count": 50,
    "ok": true,
-   "checked_at": "2026-12-26T22:26+09:00"
+   "checked_at": "2026-12-26T22:49+09:00"
   },
   {
    "name": "LG",
    "count": 37,
    "ok": true,
-   "checked_at": "2026-12-26T22:26+09:00"
+   "checked_at": "2026-12-26T22:49+09:00"
   },
   {
    "name": "삼성",
    "count": 20,
    "ok": true,
-   "checked_at": "2026-12-26T22:26+09:00"
+   "checked_at": "2026-12-26T22:49+09:00"
   },
   {
    "name": "애플",
    "count": 17,
    "ok": true,
-   "checked_at": "2026-12-26T22:26+09:00"
+   "checked_at": "2026-12-26T22:49+09:00"
   },
   {
    "name": "델",
    "count": 36,
-   "ok": true,
+   "ok": false,
    "checked_at": "2026-12-26T22:26+09:00"
   },
   {
    "name": "ASUS",
    "count": 30,
    "ok": true,
-   "checked_at": "2026-12-26T22:26+09:00"
+   "checked_at": "2026-12-26T22:49+09:00"
   },
   {
    "name": "레이저",
    "count": 3,
    "ok": true,
-   "checked_at": "2026-12-26T22:26+09:00"
+   "checked_at": "2026-12-26T22:49+09:00"
   }
  ],
  "missing": {
