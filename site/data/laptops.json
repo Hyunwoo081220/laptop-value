@@ -1,48 +1,48 @@
 {
- "updated_at": "2026-12-26T22:49+09:00",
+ "updated_at": "2026-12-27T06:59+09:00",
  "scores_checked": "2026-12-26",
  "stores": [
   {
    "name": "HP",
    "count": 50,
    "ok": true,
-   "checked_at": "2026-12-26T22:49+09:00"
+   "checked_at": "2026-12-27T06:59+09:00"
   },
   {
    "name": "LG",
    "count": 37,
    "ok": true,
-   "checked_at": "2026-12-26T22:49+09:00"
+   "checked_at": "2026-12-27T06:59+09:00"
   },
   {
    "name": "삼성",
    "count": 20,
    "ok": true,
-   "checked_at": "2026-12-26T22:49+09:00"
+   "checked_at": "2026-12-27T06:59+09:00"
   },
   {
    "name": "애플",
    "count": 17,
    "ok": true,
-   "checked_at": "2026-12-26T22:49+09:00"
+   "checked_at": "2026-12-27T06:59+09:00"
   },
   {
    "name": "델",
-   "count": 36,
-   "ok": false,
-   "checked_at": "2026-12-26T22:26+09:00"
+   "count": 34,
+   "ok": true,
+   "checked_at": "2026-12-27T06:59+09:00"
   },
   {
    "name": "ASUS",
    "count": 30,
-   "ok": true,
+   "ok": false,
    "checked_at": "2026-12-26T22:49+09:00"
   },
   {
    "name": "레이저",
    "count": 3,
    "ok": true,
-   "checked_at": "2026-12-26T22:49+09:00"
+   "checked_at": "2026-12-27T06:59+09:00"
   }
  ],
  "missing": {
@@ -5910,39 +5910,6 @@
    "value_pct": 33.3
   },
   {
-   "id": "DL-dellpro714p714260",
-   "brand": "델",
-   "name": "Dell Pro 7 14 P714260",
-   "cpu_raw": "인텔® 코어™ Ultra 5 335 vPro®(8코어, 최대 4.6GHz, 47 TOPS NPU)",
-   "cpu": "Ultra 5 335",
-   "gpu_raw": "",
-   "gpu": "Intel Graphics",
-   "ram": 16,
-   "ssd": 512,
-   "inch": 14.0,
-   "panel": "LCD",
-   "hz": null,
-   "touch": "",
-   "screen": "",
-   "wh": 55.8,
-   "kg": 1.27,
-   "os": "윈도우 11",
-   "price": 3936303,
-   "channel": "델 공식몰",
-   "link": "https://www.dell.com/ko-kr/shop/laptop-computers/spd/dellpro714p714260",
-   "gpu_type": "내장",
-   "cpu_brand": "Intel",
-   "arm": "",
-   "cpu_score": 19908,
-   "gpu_score": 3280,
-   "gpu_est": false,
-   "first_seen": "",
-   "perf": 91.2,
-   "why": "",
-   "rank": 177,
-   "value_pct": 32.8
-  },
-  {
    "id": "DL-dellpro7132in1p703265",
    "brand": "델",
    "name": "Dell Pro 7 13 2-in-1 P703265",
@@ -5972,7 +5939,7 @@
    "first_seen": "",
    "perf": 89.4,
    "why": "",
-   "rank": 178,
+   "rank": 177,
    "value_pct": 32.7
   },
   {
@@ -6005,7 +5972,7 @@
    "first_seen": "",
    "perf": 91.2,
    "why": "",
-   "rank": 179,
+   "rank": 178,
    "value_pct": 32.5
   },
   {
@@ -6039,40 +6006,7 @@
    "first_seen": "",
    "perf": 228.7,
    "why": "",
-   "rank": 180,
-   "value_pct": 32.4
-  },
-  {
-   "id": "DL-dellpro7142in1p704265",
-   "brand": "델",
-   "name": "Dell Pro 7 14 2-in-1 P704265",
-   "cpu_raw": "AMD Ryzen™ AI 5 PRO 435(6코어, 12스레드, 최대 4.5Ghz, 50TOPS)",
-   "cpu": "Ryzen AI 5 PRO 435",
-   "gpu_raw": "",
-   "gpu": "Radeon 840M",
-   "ram": 16,
-   "ssd": 512,
-   "inch": 14.0,
-   "panel": "LCD",
-   "hz": null,
-   "touch": "터치",
-   "screen": "",
-   "wh": 55.8,
-   "kg": 1.47,
-   "os": "윈도우 11",
-   "price": 3908180,
-   "channel": "델 공식몰",
-   "link": "https://www.dell.com/ko-kr/shop/laptop-computers/spd/dellpro7142in1p704265",
-   "gpu_type": "내장",
-   "cpu_brand": "AMD",
-   "arm": "",
-   "cpu_score": 18533,
-   "gpu_score": 3622,
-   "gpu_est": false,
-   "first_seen": "",
-   "perf": 89.4,
-   "why": "",
-   "rank": 181,
+   "rank": 179,
    "value_pct": 32.4
   },
   {
@@ -6105,7 +6039,7 @@
    "first_seen": "",
    "perf": 91.2,
    "why": "",
-   "rank": 182,
+   "rank": 180,
    "value_pct": 30.5
   },
   {
@@ -6138,7 +6072,7 @@
    "first_seen": "",
    "perf": 91.2,
    "why": "",
-   "rank": 183,
+   "rank": 181,
    "value_pct": 30.2
   },
   {
@@ -6171,7 +6105,7 @@
    "first_seen": "",
    "perf": 92.2,
    "why": "",
-   "rank": 184,
+   "rank": 182,
    "value_pct": 29.0
   },
   {
@@ -6204,7 +6138,7 @@
    "first_seen": "",
    "perf": 92.2,
    "why": "",
-   "rank": 185,
+   "rank": 183,
    "value_pct": 28.3
   },
   {
@@ -6237,7 +6171,7 @@
    "first_seen": "",
    "perf": 91.2,
    "why": "",
-   "rank": 186,
+   "rank": 184,
    "value_pct": 27.1
   },
   {
@@ -6270,7 +6204,7 @@
    "first_seen": "",
    "perf": 91.2,
    "why": "",
-   "rank": 187,
+   "rank": 185,
    "value_pct": 19.7
   },
   {
@@ -6303,7 +6237,7 @@
    "first_seen": "",
    "perf": 91.2,
    "why": "",
-   "rank": 188,
+   "rank": 186,
    "value_pct": 16.2
   },
   {
