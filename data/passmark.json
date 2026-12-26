@@ -1,0 +1,22 @@
+{
+ "checked": "2026-12-26",
+ "cpu": {
+  "Ultra 7 355": 20317, "Ultra 5 322": 15341, "Ultra 5 325": 19005, "Ultra 5 338H": 27972, "Ultra 7 356H": 34621, "Ultra 7 366H": 34094,
+  "Ultra X7 358H": 33486, "Ultra X7 368H": 33412, "Ultra 9 386H": 36246, "Ultra X9 388H": 36588,
+  "Ultra 5 225U": 17716, "Ultra 7 255U": 17833, "Ultra 5 225H": 27845, "Ultra 7 255H": 30755, "Ultra 7 270HX Plus": 47630, "Ultra 9 290HX Plus": 57756,
+  "Ultra 5 226V": 17941, "Ultra 7 256V": 19511, "Ultra 7 258V": 18897, "Ultra 9 288V": 19766, "Ultra 5 115U": 11735,
+  "Core 3 304": 12209, "Core 5 315": 14026, "Core 5 320": 15382, "Core 7 350": 15205, "Core 3 100U": 12198, "Core 5 120U": 14813, "Core 7 150U": 14635, "Core 7 240H": 23890,
+  "i7-14650HX": 33226, "i3-1315U": 10943, "N150": 5312,
+  "Ryzen AI 5 340": 19699, "Ryzen AI 7 350": 25012, "Ryzen AI 5 430": 13060, "Ryzen AI 5 435": 18806, "Ryzen AI 7 445": 18236, "Ryzen AI 7 450": 26370,
+  "Ryzen AI 9 HX PRO 470": 35884, "Ryzen AI Max+ PRO 495": 53988,
+  "Ryzen 5 40": 9251, "Ryzen 5 130": 16026, "Ryzen 5 230": 19474, "Ryzen 7 250": 25040, "Ryzen 5 8540U": 18339, "Ryzen 5 8640U": 19859, "Ryzen 7 7730U": 16800,
+  "N1X 18코어": 36248, "N1X 20코어": 41860,
+  "M5 10코어": 26768, "M5 Pro 15코어": 49242, "M5 Pro 18코어": 57552, "M5 Max 18코어": 57481, "M6 12코어": 35664
+ },
+ "gpu": {
+  "Intel Graphics": 3280, "Intel Arc 130V": 4521, "Intel Arc 140V": 5156, "Intel Arc 130T": 6047, "Intel Arc 140T": 6623, "Intel Arc B370": 8451, "Intel Arc B390": 9021,
+  "Radeon 760M": 5272, "Radeon 780M": 6811, "Radeon 840M": 3622, "Radeon 860M": 4881, "Radeon 890M": 8052, "Radeon 8060S": 18071, "Radeon 8065S": 19334,
+  "RTX 5050": 13931, "RTX 5060": 16787, "RTX 5070": 19203, "RTX 5070 Ti": 22537, "RTX 5080": 26402, "RTX 5090": 28447,
+  "RTX PRO 2000": 16431, "RTX PRO 3000": 20967, "RTX Spark N1X": 16318
+ }
+}
