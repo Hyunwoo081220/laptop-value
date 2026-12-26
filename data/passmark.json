@@ -11,12 +11,20 @@
   "Ryzen AI 9 HX PRO 470": 35884, "Ryzen AI Max+ PRO 495": 53988,
   "Ryzen 5 40": 9251, "Ryzen 5 130": 16026, "Ryzen 5 230": 19474, "Ryzen 7 250": 25040, "Ryzen 5 8540U": 18339, "Ryzen 5 8640U": 19859, "Ryzen 7 7730U": 16800,
   "N1X 18코어": 36248, "N1X 20코어": 41860,
-  "M5 10코어": 26768, "M5 Pro 15코어": 49242, "M5 Pro 18코어": 57552, "M5 Max 18코어": 57481, "M6 12코어": 35664
+  "M5 10코어": 26768, "M5 Pro 15코어": 49242, "M5 Pro 18코어": 57552, "M5 Max 18코어": 57481, "M6 12코어": 35664, "A18 Pro 6코어": 12811,
+  "Ultra 5 236V": 18400, "Ultra 5 335": 19908, "Ultra 7 266V": 19548, "Ultra 9 285H": 34207, "Core 5 205H": 19390,
+  "Ryzen 5 220": 18542, "Ryzen 7 260": 27941, "Ryzen 9 8940HX": 49431, "Ryzen 9 9955HX": 56164, "Ryzen 9 9955HX3D": 62679,
+  "Ryzen AI 5 PRO 435": 18533, "Ryzen AI 7 345": 19928, "Ryzen AI 9 465": 29183, "Snapdragon X2 Elite X2E88100": 37817
  },
  "gpu": {
   "Intel Graphics": 3280, "Intel Arc 130V": 4521, "Intel Arc 140V": 5156, "Intel Arc 130T": 6047, "Intel Arc 140T": 6623, "Intel Arc B370": 8451, "Intel Arc B390": 9021,
-  "Radeon 760M": 5272, "Radeon 780M": 6811, "Radeon 840M": 3622, "Radeon 860M": 4881, "Radeon 890M": 8052, "Radeon 8060S": 18071, "Radeon 8065S": 19334,
+  "Radeon 740M": 2928, "Radeon 760M": 5272, "Radeon 780M": 6811, "Radeon 840M": 3622, "Radeon 860M": 4881, "Radeon 890M": 8052, "Radeon 8060S": 18071, "Radeon 8065S": 19334,
   "RTX 5050": 13931, "RTX 5060": 16787, "RTX 5070": 19203, "RTX 5070 Ti": 22537, "RTX 5080": 26402, "RTX 5090": 28447,
-  "RTX PRO 2000": 16431, "RTX PRO 3000": 20967, "RTX Spark N1X": 16318
+  "RTX PRO 2000": 16431, "RTX PRO 3000": 20967, "RTX Spark N1X": 16318,
+  "Adreno X1-45": 1901, "Adreno X2-90": 7792
+ },
+ "gpu_est": {
+  "A18 Pro 5코어 GPU": 4600, "M5 8코어 GPU": 8700, "M5 10코어 GPU": 9700, "M5 Pro 16코어 GPU": 14100, "M5 Pro 20코어 GPU": 15700,
+  "M5 Max 32코어 GPU": 21300, "M5 Max 40코어 GPU": 23600, "M6 12코어 GPU": 12200
  }
 }

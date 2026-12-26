@@ -24,6 +24,7 @@ jobs:
         run: python3 -m unittest tests/test_build.py
       - name: 수집과 순위 계산
         id: collect
+        timeout-minutes: 8 # 매장이 응답하지 않아도 아래 배포 단계는 돌게
         continue-on-error: true # 매장이 막혀도 기존 자료로 사이트는 계속 띄운다
         run: |
           set -o pipefail

@@ -11,9 +11,9 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 RAM = {8: .5, 12: .75, 16: 1, 24: 1.25, 32: 1.5, 48: 1.65, 64: 1.75, 96: 1.9, 128: 2}
 SSD = {128: .5, 256: .7, 512: 1, 1024: 1.25, 2048: 1.5, 4096: 1.7}
 CPU_REF, GPU_REF = 20000, 5000
-STORES = ['HP', 'LG', '삼성', '애플']
+STORES = ['HP', 'LG', '삼성', '애플', '델', 'ASUS', '레이저']
 KEEP_DAYS = 7
-COMPUTED = {'cpu_score', 'gpu_score', 'perf', 'rank', 'value_pct', 'why', 'first_seen'}
+COMPUTED = {'cpu_score', 'gpu_score', 'gpu_est', 'perf', 'rank', 'value_pct', 'why', 'first_seen'}
 
 
 def step(table, v):
@@ -42,12 +42,14 @@ def merge(products, old, now):
 
 
 def build(products, pm, seen, today):
-    first = not seen  # 맨 처음 실행이면 전부 '신상품'이 되지 않게 등록일을 비운다
+    known = {p['brand'] for p in products if p['id'] in seen}  # 처음 수집한 매장이면 전부 '신상품'이 되지 않게 등록일을 비운다
     ranked, rest, missing = [], [], {'cpu': set(), 'gpu': set()}
     for p in products:
-        seen.setdefault(p['id'], '' if first else today)
+        seen.setdefault(p['id'], today if p['brand'] in known else '')
         c, g = pm['cpu'].get(p.get('cpu')), pm['gpu'].get(p.get('gpu'))
-        r = {**p, 'cpu_score': c, 'gpu_score': g, 'first_seen': seen[p['id']]}
+        est = not g and p.get('gpu') in pm.get('gpu_est', {})
+        if est: g = pm['gpu_est'][p['gpu']]
+        r = {**p, 'cpu_score': c, 'gpu_score': g, 'gpu_est': est, 'first_seen': seen[p['id']]}
         if not c: missing['cpu'].add(p.get('cpu') or p.get('cpu_raw') or '표시 없음')
         if not g: missing['gpu'].add(p.get('gpu') or '표시 없음')
         why = '사양 미표시' if not (p.get('ram') and p.get('ssd') and p.get('cpu')) else 'CPU 점수 없음' if not c else '그래픽 점수 없음' if not g else ''
@@ -82,7 +84,7 @@ def main(src):
     rows, missing = build(products, pm, seen, now.date().isoformat())
     save(out, {'updated_at': now.isoformat(timespec='minutes'), 'scores_checked': pm['checked'], 'stores': stores, 'missing': missing, 'rows': rows})
     save(seenf, seen)
-    new = [r['name'] for r in rows if r['id'] not in before] if before else []
+    new = [r['name'] for r in rows if r['id'] not in before and r['first_seen']]
     print(f"## 수집 결과\n\n상품 {len(rows)}개, 순위 {sum(r['rank'] is not None for r in rows)}개, 새 상품 {len(new)}개\n")
     for s in stores: print(f"- {s['name']}: {s['count']}개" + ('' if s['ok'] else f" (이번 수집 실패, {s['checked_at']} 자료 유지)"))
     if new: print('\n새 상품: ' + ', '.join(new))

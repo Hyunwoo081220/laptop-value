@@ -18,6 +18,14 @@ class Build(unittest.TestCase):
         got = {r['id']: r['first_seen'] for r in b.build([P('a'), P('n')], PM, seen, 'D2')[0]}
         self.assertEqual(got, {'a': '', 'n': 'D2'})
         self.assertEqual({r['id']: r['first_seen'] for r in b.build([P('n')], PM, seen, 'D9')[0]}, {'n': 'D2'})
+    def test_new_store_is_not_all_new_products(self):
+        got = {r['id']: r['first_seen'] for r in b.build([P('a'), P('n'), P('d', '델')], PM, {'a': ''}, 'D2')[0]}
+        self.assertEqual(got, {'a': '', 'n': 'D2', 'd': ''})
+    def test_estimated_gpu_score_is_ranked_and_flagged(self):
+        pm = {**PM, 'gpu_est': {'M9 GPU': 5000, 'G1': 1}}
+        rows, miss = b.build([P('mac', gpu='M9 GPU'), P('pc')], pm, {}, 'D1')
+        self.assertEqual({r['id']: (r['gpu_score'], r['gpu_est'], r['rank'] is None) for r in rows}, {'mac': (5000, True, False), 'pc': (5000, False, False)})
+        self.assertEqual(miss['gpu'], [])
     def old(self, days): return {'rows': [P(f'l{i}', 'LG', rank=i, why='') for i in range(10)], 'stores': [{'name': 'LG', 'checked_at': (NOW - datetime.timedelta(days=days)).isoformat()}]}
     def test_failed_store_keeps_old(self):
         for new in ([], [P('l0', 'LG')]):
@@ -30,7 +38,10 @@ class Names(unittest.TestCase):
     def test_cpu(self):
         for raw, want in {'인텔® 코어™ Ultra 7 270HX Plus(최대 5.3GHz)': 'Ultra 7 270HX Plus', '인텔® 코어™ Ultra5 프로세서 125H': 'Ultra 5 125H', 'Ultra U5 프로세서 338H': 'Ultra 5 338H',
                           'AMD 라이젠™ AI Max+ PRO 495(최대 5.2GHz)': 'Ryzen AI Max+ PRO 495', 'NVIDIA RTX Spark™ N1X · 20코어 Grace CPU': 'N1X 20코어', '인텔® 코어™ 5 120U(최대': 'Core 5 120U',
-                          'up to AMD Ryzen™ AI 9 HX PRO 470 (up': 'Ryzen AI 9 HX PRO 470', '인텔 코어 i7-14650HX': 'i7-14650HX', '인텔® 코어™ Ultra X7 358H 시리즈 3': 'Ultra X7 358H'}.items():
+                          'up to AMD Ryzen™ AI 9 HX PRO 470 (up': 'Ryzen AI 9 HX PRO 470', '인텔 코어 i7-14650HX': 'i7-14650HX', '인텔® 코어™ Ultra X7 358H 시리즈 3': 'Ultra X7 358H',
+                          'Intel® Core™ i7 Processor 14650HX 2.2 GHz': 'i7-14650HX', 'Intel® Core™ Ultra 9 Processor 290HX Plus 2.7 GHz': 'Ultra 9 290HX Plus', 'AMD Ryzen™ AI MAX+ 392 Processor 3.2GHz': 'Ryzen AI Max+ 392',
+                          '인텔® 코어 울트라 7 프로세서 270HX 플러스(20코어': 'Ultra 7 270HX Plus', '인텔® 코어 7 프로세서(Series 2) 240H(24MB': 'Core 7 240H', 'AMD Ryzen™ 5 AI PRO 435(6코어': 'Ryzen AI 5 PRO 435', 'NVIDIA RTX Spark N1X, 5120코어 GPU 및 18코어 CPU': 'N1X 18코어',
+                          'Snapdragon® X X1 26 100 Processor (30MB': 'Snapdragon X X1-26-100', 'AMD Ryzen™ 9 9955HX3D Processor 2.5GHz': 'Ryzen 9 9955HX3D', 'Snapdragon® X2 Elite (18-core) X2E88100 (53MB': 'Snapdragon X2 Elite X2E88100'}.items():
             self.assertEqual(c.cpu(raw), want, raw)
     def test_gpu(self):
         f = lambda cpu, raw: (lambda r: (r['gpu'], r['gpu_type']))(c.rec(cpu=cpu, gpu=c.gpu(raw)))
@@ -39,4 +50,24 @@ class Names(unittest.TestCase):
         self.assertEqual(f('N1X 20코어', 'NVIDIA Blackwell RTX · 6,144코어 GPU'), ('RTX Spark N1X', '내장'))
         self.assertEqual(f('Ultra 7 355', 'Intel® Graphics (NT760VJG-KD72G)'), ('Intel Graphics', '내장'))
         self.assertEqual(f('Ryzen AI Max+ PRO 495', 'AMD 라데온™ 8065S 그래픽'), ('Radeon 8065S', '내장'))
+        self.assertEqual(f('Ryzen AI Max+ 392', '해당 없음, 해당 없음, AMD Radeon™ 8060S Graphics'), ('Radeon 8060S', '내장'))
+        self.assertEqual(f('Ultra 9 386H', 'NVIDIA® GeForce RTX™ 5090 Laptop GPU, ROG Boost: 1647MHz* at 150W'), ('RTX 5090', '외장'))
+        self.assertEqual(f('N1X 18코어', 'NVIDIA Blackwell RTX 5120코어 GPU'), ('RTX Spark N1X', '내장'))
+        self.assertEqual(f('Ryzen AI 5 PRO 435', ''), ('Radeon 840M', '내장'))
+    def test_apple_chips_are_not_intel(self):
+        self.assertEqual([c.brand_cpu(x) for x in ('A18 Pro 6코어', 'M6 12코어')], ['Apple', 'Apple'])
+    def test_macbook_neo_title_is_filled_from_spec_page(self):
+        spec = '칩 Apple A18 Pro 칩 6코어 CPU(성능 코어 2개 및 효율 코어 4개) 5코어 GPU 16코어 Neural Engine 메모리 8GB 8GB 통합 메모리'
+        self.assertEqual(c.neo_title('MacBook Neo, 실버, 512GB', spec), 'MacBook Neo, 13, A18 Pro 칩, 6코어 CPU, 5코어 GPU, 8GB 메모리, 512GB 저장 장치')
+    def test_ram(self):
+        for raw, want in {'16GB LPDDR5X on board 최대 용량16GB': 16, '32GB DDR5-6400 SO-DIMM x 2, The memory speed, - Max Capacity:128GB': 64, '16GB*2 LPDDR5X 7500 on board, - Max Capacity:32GB': 32,
+                          '8GB DDR5 on board 8GB DDR5 SO-DIMM 최대 용량16GB': 16, '': None}.items():
+            self.assertEqual(c.ram(raw), want, raw)
+    def test_blocked_store_stops_requests(self):
+        calls = []
+        def deny(*a, **k): calls.append(1); raise OSError('403')
+        real, c.urllib.request.urlopen = c.urllib.request.urlopen, deny
+        try: [c.get(f'https://blocked.example/{i}', tries=1) for i in range(20)]
+        finally: c.urllib.request.urlopen = real
+        self.assertEqual(len(calls), 5)
 if __name__ == '__main__': unittest.main()
