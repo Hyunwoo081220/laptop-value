@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T22:31+09:00",
+ "updated_at": "2026-12-28T07:27+09:00",
  "scores_checked": "2026-12-26",
  "stores": [
   {
@@ -7,49 +7,49 @@
    "count": 50,
    "kept": 0,
    "ok": true,
-   "checked_at": "2026-12-27T22:31+09:00"
+   "checked_at": "2026-12-28T07:27+09:00"
   },
   {
    "name": "LG",
    "count": 35,
    "kept": 0,
    "ok": true,
-   "checked_at": "2026-12-27T22:31+09:00"
+   "checked_at": "2026-12-28T07:27+09:00"
   },
   {
    "name": "삼성",
    "count": 20,
    "kept": 0,
    "ok": true,
-   "checked_at": "2026-12-27T22:31+09:00"
+   "checked_at": "2026-12-28T07:27+09:00"
   },
   {
    "name": "애플",
    "count": 17,
    "kept": 0,
    "ok": true,
-   "checked_at": "2026-12-27T22:31+09:00"
+   "checked_at": "2026-12-28T07:27+09:00"
   },
   {
    "name": "델",
    "count": 36,
    "kept": 5,
    "ok": true,
-   "checked_at": "2026-12-27T22:31+09:00"
+   "checked_at": "2026-12-28T07:27+09:00"
   },
   {
    "name": "ASUS",
    "count": 30,
-   "kept": 1,
+   "kept": 0,
    "ok": true,
-   "checked_at": "2026-12-27T22:31+09:00"
+   "checked_at": "2026-12-28T07:27+09:00"
   },
   {
    "name": "레이저",
    "count": 3,
    "kept": 0,
    "ok": true,
-   "checked_at": "2026-12-27T22:31+09:00"
+   "checked_at": "2026-12-28T07:27+09:00"
   }
  ],
  "missing": {
@@ -1213,6 +1213,7 @@
    "gpu_type": "내장",
    "cpu_brand": "AMD",
    "arm": "",
+   "kept_since": "2026-12-27T22:31+09:00",
    "cpu_score": 25040,
    "gpu_score": 6811,
    "gpu_est": false,
@@ -1632,7 +1633,6 @@
    "gpu_type": "외장",
    "cpu_brand": "Intel",
    "arm": "",
-   "kept_since": "2026-12-27T14:42+09:00",
    "cpu_score": 57756,
    "gpu_score": 26402,
    "gpu_est": false,
@@ -5408,7 +5408,7 @@
     ],
     "사무·학업": [
      218.8,
-     141,
+     142,
      44.2
     ],
     "게임": [
@@ -6298,7 +6298,7 @@
     ],
     "사무·학업": [
      152.9,
-     142,
+     143,
      44.2
     ],
     "게임": [
@@ -6652,6 +6652,7 @@
    "gpu_type": "내장",
    "cpu_brand": "Intel",
    "arm": "",
+   "kept_since": "2026-12-27T22:31+09:00",
    "cpu_score": 15382,
    "gpu_score": 3280,
    "gpu_est": false,
@@ -8230,7 +8231,7 @@
     ],
     "사무·학업": [
      96.3,
-     143,
+     144,
      44.1
     ],
     "게임": [
@@ -8344,8 +8345,60 @@
     ],
     "영상 편집": [
      82.9,
-     165,
+     166,
      36.8
+    ]
+   },
+   "why": ""
+  },
+  {
+   "id": "DL-dellpro314p314265",
+   "brand": "델",
+   "name": "Dell Pro 3 14 P314265",
+   "cpu_raw": "AMD Ryzen™ AI 5 PRO 435(6코어, 12스레드, 최대 4.5Ghz, 50TOPS)",
+   "cpu": "Ryzen AI 5 PRO 435",
+   "gpu_raw": "",
+   "gpu": "Radeon 840M",
+   "ram": 16,
+   "ssd": 512,
+   "inch": 14.0,
+   "panel": "LCD",
+   "hz": null,
+   "touch": "",
+   "screen": "",
+   "wh": 45.0,
+   "kg": 1.33,
+   "os": "윈도우 11",
+   "price": 3245426,
+   "channel": "델 공식몰",
+   "link": "https://www.dell.com/ko-kr/shop/laptop-computers/spd/dellpro314p314265",
+   "gpu_type": "내장",
+   "cpu_brand": "AMD",
+   "arm": "",
+   "cpu_score": 18533,
+   "gpu_score": 3622,
+   "gpu_est": false,
+   "first_seen": "",
+   "scores": {
+    "기본": [
+     89.4,
+     159,
+     39.0
+    ],
+    "사무·학업": [
+     95.7,
+     140,
+     44.7
+    ],
+    "게임": [
+     81.6,
+     163,
+     28.5
+    ],
+    "영상 편집": [
+     87.8,
+     161,
+     37.3
     ]
    },
    "why": ""
@@ -8381,7 +8434,7 @@
    "scores": {
     "기본": [
      80.5,
-     159,
+     160,
      39.0
     ],
     "사무·학업": [
@@ -8433,7 +8486,7 @@
    "scores": {
     "기본": [
      87.1,
-     160,
+     161,
      38.7
     ],
     "사무·학업": [
@@ -8448,7 +8501,7 @@
     ],
     "영상 편집": [
      85.3,
-     164,
+     165,
      36.9
     ]
    },
@@ -8485,22 +8538,22 @@
    "scores": {
     "기본": [
      89.4,
-     161,
+     162,
      38.7
     ],
     "사무·학업": [
      95.7,
-     140,
+     141,
      44.2
     ],
     "게임": [
      81.6,
-     163,
+     164,
      28.3
     ],
     "영상 편집": [
      87.8,
-     162,
+     163,
      37.0
     ]
    },
@@ -8538,7 +8591,7 @@
    "scores": {
     "기본": [
      102.2,
-     162,
+     163,
      38.6
     ],
     "사무·학업": [
@@ -8553,7 +8606,7 @@
     ],
     "영상 편집": [
      101.0,
-     161,
+     162,
      37.2
     ]
    },
@@ -8583,6 +8636,7 @@
    "gpu_type": "내장",
    "cpu_brand": "NVIDIA",
    "arm": "ARM",
+   "kept_since": "2026-12-27T22:31+09:00",
    "cpu_score": 36248,
    "gpu_score": 16318,
    "gpu_est": false,
@@ -8590,7 +8644,7 @@
    "scores": {
     "기본": [
      204.7,
-     163,
+     164,
      38.6
     ],
     "사무·학업": [
@@ -8642,7 +8696,7 @@
    "scores": {
     "기본": [
      271.6,
-     164,
+     165,
      38.5
     ],
     "사무·학업": [
@@ -8659,58 +8713,6 @@
      310.1,
      146,
      42.8
-    ]
-   },
-   "why": ""
-  },
-  {
-   "id": "DL-dellpro314p314265",
-   "brand": "델",
-   "name": "Dell Pro 3 14 P314265",
-   "cpu_raw": "AMD Ryzen™ AI 5 PRO 435(6코어, 12스레드, 최대 4.5Ghz, 50TOPS)",
-   "cpu": "Ryzen AI 5 PRO 435",
-   "gpu_raw": "",
-   "gpu": "Radeon 840M",
-   "ram": 16,
-   "ssd": 512,
-   "inch": 14.0,
-   "panel": "LCD",
-   "hz": null,
-   "touch": "",
-   "screen": "",
-   "wh": 45.0,
-   "kg": 1.33,
-   "os": "윈도우 11",
-   "price": 3304002,
-   "channel": "델 공식몰",
-   "link": "https://www.dell.com/ko-kr/shop/laptop-computers/spd/dellpro314p314265",
-   "gpu_type": "내장",
-   "cpu_brand": "AMD",
-   "arm": "",
-   "cpu_score": 18533,
-   "gpu_score": 3622,
-   "gpu_est": false,
-   "first_seen": "",
-   "scores": {
-    "기본": [
-     89.4,
-     165,
-     38.3
-    ],
-    "사무·학업": [
-     95.7,
-     144,
-     43.9
-    ],
-    "게임": [
-     81.6,
-     165,
-     28.0
-    ],
-    "영상 편집": [
-     87.8,
-     166,
-     36.7
     ]
    },
    "why": ""
@@ -8756,12 +8758,12 @@
     ],
     "게임": [
      72.9,
-     164,
+     165,
      28.1
     ],
     "영상 편집": [
      78.9,
-     163,
+     164,
      37.0
     ]
    },
@@ -8895,7 +8897,6 @@
    "gpu_type": "내장",
    "cpu_brand": "AMD",
    "arm": "",
-   "kept_since": "2026-12-27T14:56+09:00",
    "cpu_score": 18533,
    "gpu_score": 3622,
    "gpu_est": false,
@@ -8948,7 +8949,6 @@
    "gpu_type": "내장",
    "cpu_brand": "AMD",
    "arm": "",
-   "kept_since": "2026-12-27T14:56+09:00",
    "cpu_score": 18533,
    "gpu_score": 3622,
    "gpu_est": false,
@@ -9054,6 +9054,7 @@
    "gpu_type": "내장",
    "cpu_brand": "Intel",
    "arm": "",
+   "kept_since": "2026-12-27T22:31+09:00",
    "cpu_score": 18400,
    "gpu_score": 4521,
    "gpu_est": false,
@@ -9419,7 +9420,6 @@
    "gpu_type": "내장",
    "cpu_brand": "AMD",
    "arm": "",
-   "kept_since": "2026-12-27T14:56+09:00",
    "cpu_score": 18533,
    "gpu_score": 3622,
    "gpu_est": false,
@@ -9524,7 +9524,6 @@
    "gpu_type": "내장",
    "cpu_brand": "Intel",
    "arm": "",
-   "kept_since": "2026-12-27T14:56+09:00",
    "cpu_score": 19908,
    "gpu_score": 3280,
    "gpu_est": false,
