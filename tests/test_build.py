@@ -50,6 +50,14 @@ class Build(unittest.TestCase):
         self.assertEqual([(s['ok'], s['count'], s['kept']) for s in st if s['name'] == '델'], [(True, 3, 2)])
         out, st = b.merge([{'id': 'a', 'brand': '델', 'failed': True}], old, NOW)
         self.assertEqual(([r['id'] for r in out], [s['ok'] for s in st if s['name'] == '델']), (['a', 'b', 'd', '팔림'], [False]))
+    def test_check_reports_items_unread_for_days(self):
+        ago = lambda d: (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=d)).isoformat()
+        def run(store, item):
+            with mock.patch.object(b, 'load', lambda *a: {'stores': [{'name': 'HP', 'checked_at': ago(store)}], 'rows': [P('a'), P('b', kept_since=ago(item))]}): b.check()
+        run(.5, 2)
+        for bad in ((2, 2), (.5, 4)):
+            with self.assertRaises(SystemExit) as e: run(*bad)
+            self.assertIn('HP', str(e.exception))
 
 class Names(unittest.TestCase):
     def test_cpu(self):
@@ -87,27 +95,34 @@ class Names(unittest.TestCase):
         try: [c.get(f'https://blocked.example/{i}', tries=1) for i in range(20)]
         finally: c.urllib.request.urlopen = real
         self.assertEqual(len(calls), 5)
-    def test_asus_fails_as_a_store_when_one_page_fails(self):
-        pages = json.dumps({'Result': {'ProductList': [{'ProductURL': f'https://rog.asus.com/kr/{i}/', 'PartNo': 'x'} for i in 'ab']}})
-        def run(bad):
-            def fake(req, **k):
-                if bad and req.full_url.endswith(bad): raise OSError('504')
-                return io.BytesIO((pages if 'ShopFilterResult' in req.full_url else '{}' if 'odinapi' in req.full_url else '').encode())
-            with mock.patch.object(c.urllib.request, 'urlopen', fake), mock.patch.object(c.time, 'sleep'), mock.patch.dict(c.FAIL, clear=True): return c.asus()
-        self.assertEqual(run(None), [])
-        with self.assertRaises(OSError): run('/b/spec/')
-    def test_dell_reports_pages_it_could_not_read(self):
+    def web(self, answer, rows=()):
+        """가짜 매장. answer(주소)는 본문이나 HTTP 오류 번호를 돌려준다."""
+        def fake(req, **k):
+            got = answer(req.full_url)
+            if isinstance(got, int): raise urllib.error.HTTPError(req.full_url, got, '', None, None)
+            return io.BytesIO(got.encode())
+        for p in (mock.patch.object(c.urllib.request, 'urlopen', fake), mock.patch.object(c.time, 'sleep'), mock.patch.dict(c.FAIL, clear=True), mock.patch.object(c, 'MISSED', set()),
+                  mock.patch.object(c, 'READ', set()), mock.patch.object(c.build, 'load', lambda *a: {'rows': list(rows)})): p.start(); self.addCleanup(p.stop)
+    def test_unread_items_are_reported_only_when_a_page_failed(self):
+        H = 'https://www.hp.com/'
+        self.web(lambda u: {'ok': 'x', 'gone': 404, 'blocked': 403}[u.split('/')[-1]], [{'id': i, 'brand': 'HP', 'link': H + i} for i in ('new', 'ok', 'gone', 'blocked', 'unlisted')] + [{'id': 'lg', 'brand': 'LG', 'link': 'https://www.lge.co.kr/lg'}])
+        c.get(H + 'ok'); c.get(H + 'gone')
+        self.assertEqual(c.unread('HP', 'hp.com', [{'id': 'new'}]), [])
+        c.get(H + 'blocked')
+        self.assertEqual(c.unread('HP', 'hp.com', [{'id': 'new'}]), [{'id': i, 'brand': 'HP', 'failed': True} for i in ('blocked', 'unlisted')])
+        self.assertEqual(c.unread('LG', 'lge.co.kr', []), [])
+    def test_asus_keeps_only_items_of_the_failed_page(self):
+        R = 'https://rog.asus.com/kr/'
+        pages = json.dumps({'Result': {'ProductList': [{'ProductURL': R + i + '/', 'PartNo': 'x'} for i in 'ab']}})
+        self.web(lambda u: 504 if u == R + 'b/spec/' else pages if 'ShopFilterResult' in u else '{}' if 'odinapi' in u else '', [{'id': i, 'brand': 'ASUS', 'link': R + i + '/spec/'} for i in 'ab'])
+        self.assertEqual([r['id'] for r in c.unread('ASUS', 'asus.com', c.asus())], ['b'])
+    def test_dell_checks_known_links_and_skips_variants_of_a_failed_page(self):
         U = 'https://www.dell.com/ko-kr/shop/laptop-computers/spd/'
         item = '<ul class="specs"><div class="h5 fw-bold mb-0">프로세서</div><p>인텔 코어 5 120U</p></ul>{"@type": "Product", "name": "Dell %s"}{"@type": "Offer", "price": "1000", "availability": "InStock"}'
-        def run(listing, blocked):
-            def fake(req, **k):
-                u = req.full_url
-                if any(u.endswith(x) for x in blocked): raise urllib.error.HTTPError(u, 403, '', None, None)
-                if u.endswith('/gone'): raise urllib.error.HTTPError(u, 404, '', None, None)
-                return io.BytesIO((listing if '?page=' in u else item % u.split('/spd/')[1].split('/')[0]).encode())
-            with mock.patch.object(c.urllib.request, 'urlopen', fake), mock.patch.object(c.time, 'sleep'), mock.patch.dict(c.FAIL, clear=True), mock.patch.object(c, 'MISSED', set()), \
-                 mock.patch.object(c.build, 'load', lambda *a: {'rows': [{'brand': '델', 'link': U + 'known'}, {'brand': 'HP', 'link': 'x'}]}):
-                return sorted((r['id'], r.get('failed', False)) for r in c.dell())
-        self.assertEqual(run(' '.join(U + x for x in ('a', 'a/v1', 'b', 'b/v1', 'gone')), ['/b']), [('DL-a', False), ('DL-b', True), ('DL-b-v1', True), ('DL-known', False)])
-        self.assertEqual(run('', ['?page=1']), [('DL-known', False)])
+        listing = ' '.join(U + x for x in ('a', 'a/v1', 'b', 'b/v1', 'gone'))
+        self.web(lambda u: listing if '?page=' in u else {'b': 403, 'gone': 404}.get(u.split('/spd/')[1]) or item % u.split('/spd/')[1].split('/')[0], [{'id': 'DL-' + i, 'brand': '델', 'link': U + i} for i in ('known', 'b', 'gone')])
+        got = c.dell()
+        self.assertEqual(sorted(r['id'] for r in got), ['DL-a', 'DL-known'])
+        self.assertEqual([r['id'] for r in c.unread('델', 'dell.com', got)], ['DL-b'])
+    def test_pmap_keeps_order_and_drops_empty(self): self.assertEqual(c.pmap(lambda x: x % 5 and x, range(20)), [x for x in range(20) if x % 5])
 if __name__ == '__main__': unittest.main()

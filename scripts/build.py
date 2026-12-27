@@ -28,7 +28,7 @@ def perf(cpu, gpu, ram, ssd, w):
 
 
 def merge(products, old, now):
-    """매장별로 새 자료를 쓸지 직전 자료를 유지할지 정한다. failed는 페이지를 못 읽은 상품이라 그 상품만 직전 자료를 쓴다."""
+    """매장별로 새 자료를 쓸지 직전 자료를 유지할지 정한다. failed는 이번에 확인하지 못한 상품이라 그 상품만 직전 자료를 쓴다."""
     prev = {s['name']: s for s in old.get('stores', [])}
     out, stores = [], []
     for name in STORES:
@@ -91,7 +91,7 @@ def main(src):
     save(seenf, seen)
     new = [r['name'] for r in rows if r['id'] not in before and r['first_seen']]
     print(f"## 수집 결과\n\n상품 {len(rows)}개, 순위 {sum(bool(r['scores']) for r in rows)}개, 새 상품 {len(new)}개\n")
-    for s in stores: print(f"- {s['name']}: {s['count']}개" + (f" (이번 수집 실패, {s['checked_at']} 자료 유지)" if not s['ok'] else f" (그중 {s['kept']}개는 페이지를 못 읽어 직전 자료 유지)" if s['kept'] else ''))
+    for s in stores: print(f"- {s['name']}: {s['count']}개" + (f" (이번 수집 실패, {s['checked_at']} 자료 유지)" if not s['ok'] else f" (그중 {s['kept']}개는 확인하지 못해 직전 자료 유지)" if s['kept'] else ''))
     if new: print('\n새 상품: ' + ', '.join(new))
     if any(missing.values()): print('\n점수를 추가할 부품: ' + json.dumps(missing, ensure_ascii=False))
     for s in stores:
@@ -99,11 +99,13 @@ def main(src):
 
 
 def check():
-    """하루 넘게 수집되지 않은 매장이 있으면 실패로 끝내 GitHub이 메일로 알리게 한다."""
+    """하루 넘게 수집되지 않은 매장이나 사흘 넘게 확인하지 못한 상품이 있으면 실패로 끝내 GitHub이 메일로 알리게 한다."""
     now = datetime.datetime.now(datetime.timezone.utc)
-    late = [s['name'] for s in load(os.path.join(ROOT, 'site/data/laptops.json'), {})['stores']
-            if not s['checked_at'] or now - datetime.datetime.fromisoformat(s['checked_at']) > datetime.timedelta(days=1)]
-    if late: sys.exit('하루 넘게 수집되지 않은 매장: ' + ', '.join(late))
+    d = load(os.path.join(ROOT, 'site/data/laptops.json'), {})
+    old = lambda t, days: not t or now - datetime.datetime.fromisoformat(t) > datetime.timedelta(days=days)
+    late = [f"{s['name']} (하루 넘게 수집 안 됨)" for s in d['stores'] if old(s['checked_at'], 1)]
+    late += [f"{r['brand']} {r['name']} (사흘 넘게 확인 못 함)" for r in d['rows'] if r.get('kept_since') and old(r['kept_since'], 3)]
+    if late: sys.exit('확인이 필요한 자료: ' + ', '.join(late))
 
 
 if __name__ == '__main__': check() if sys.argv[1] == '--check' else main(sys.argv[1])

@@ -4,19 +4,28 @@ import build
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 UA={'User-Agent':'laptop-price-tracker/1.0','Accept-Language':'ko-KR'}
-FAIL=Counter();MISSED=set()  # 매장별 실패 횟수, 404가 아닌 이유로 못 읽은 주소
+FAIL=Counter();READ=set();MISSED=set()  # 매장별 실패 횟수, 확인한 주소(404 포함), 못 읽은 주소
 def get(u,tries=3):
     host=u.split('/')[2]
     if FAIL[host]>=5:MISSED.add(u);return ''  # 막힌 매장에 계속 요청하다 전체 작업이 시간 초과되지 않게
     for i in range(tries):
-        try:return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=30).read().decode('utf-8','replace')
+        try:t=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=30).read().decode('utf-8','replace');READ.add(u);return t
         except Exception as e:
             if i==tries-1:
-                if getattr(e,'code',0)!=404:FAIL[host]+=1;MISSED.add(u)
+                if getattr(e,'code',0)==404:READ.add(u)
+                else:FAIL[host]+=1;MISSED.add(u)
                 print('실패',u,e,file=sys.stderr);return ''
             time.sleep(2*(i+1))
-def pmap(f,xs,n=8):
-    with ThreadPoolExecutor(n) as ex:return [r for r in ex.map(f,xs) if r]
+def pmap(f,xs,n=3):
+    """중간에 막히면 나머지는 못 읽으니, 늘 같은 상품이 밀리지 않게 섞어서 요청한다. 결과는 원래 순서로 돌려준다."""
+    xs=list(xs);order=random.sample(range(len(xs)),len(xs))
+    with ThreadPoolExecutor(n) as ex:got=dict(zip(order,ex.map(lambda i:f(xs[i]),order)))
+    return [got[i] for i in range(len(xs)) if got[i]]
+def known(brand):return [r for r in build.load(os.path.join(build.ROOT,'site/data/laptops.json'),{}).get('rows',[]) if r['brand']==brand]
+def unread(brand,host,new):
+    """못 읽은 페이지가 있는 매장의 직전 상품 가운데 이번에 확인하지 못한 것. build.py가 이 상품만 직전 자료로 남긴다."""
+    if not any(u.split('/')[2].endswith(host) for u in MISSED):return []
+    ids={r['id'] for r in new};return [{'id':r['id'],'brand':brand,'failed':True} for r in known(brand) if r['id'] not in ids and r['link'] not in READ]
 strip=lambda s:re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
 num=lambda s:(lambda m:float(m.group().replace(',','')) if m else None)(re.search(r'\d[\d,]*\.?\d*',s or ''))
 def cap(s):
@@ -65,8 +74,9 @@ def hp():
     for p in range(1,10):
         t=get(f'https://www.hp.com/kr-ko/shop/laptops-tablets.html?p={p}');bl=re.split(r'<li class="item product',t)[1:];new=0
         for b in bl:
-            if 'out-stock-messaging' in b:continue
-            u=re.search(r'product-item-link"[^>]*?href="([^"]+)"',b,re.S);pr=re.search(r'data-price-amount="(\d+)',b);n=re.search(r'<h2[^>]*>(.*?)</h2>',b,re.S)
+            u=re.search(r'product-item-link"[^>]*?href="([^"]+)"',b,re.S)
+            if 'out-stock-messaging' in b:READ.update(u.groups() if u else ());continue
+            pr=re.search(r'data-price-amount="(\d+)',b);n=re.search(r'<h2[^>]*>(.*?)</h2>',b,re.S)
             if u and pr and n and u[1] not in out and 'data-category' in b and '/desktops/' not in b.split('data-category="')[1][:80]:out[u[1]]=(u[1],int(pr[1]),strip(n[1]));new+=1
         if not new:break
     best={}  # 같은 제품이 단품/묶음으로 여러 번 나오면 싼 쪽 하나만
@@ -135,7 +145,6 @@ def apple():
         return rec(id='AP-'+re.sub(r'\W+','',f'{nm}{m[0]}')[:0]+f'{"air" if "에어" in nm else "pro" if "프로" in nm else "neo"}{m[1]}-{m[2].replace(" ","")}-{m[3]}-{m[4]}-{r}-{s}',brand='애플',name=f'애플 {nm} {m[1]} {m[2]} ({m[3]}C/{m[4]}C) {r}GB',cpu_raw=c,cpu=c,gpu_raw=f'{m[2]} {m[4]}코어 GPU',gpu=f'{m[2]} {m[4]}코어 GPU',ram=r,ssd=s,inch=float(m[1]),panel='LCD',hz=120 if '프로' in nm else 60,touch='',screen='',wh=wh,kg=kg,os='macOS',price=int(float(p[1])),channel='애플 공식몰',link=href)
     return pmap(one,out.values())
 # ---------- 델
-dell_id=lambda url:'DL-'+url.split('/spd/')[1].replace('/','-')
 def dell_item(url):
     time.sleep(1);t=html.unescape(get(url));ul=re.search(r'<ul class="specs.*?</ul>',t,re.S);o=re.search(r'"@type":\s*"Offer"[^}]*?"price":\s*"(\d+)[^}]*?InStock[^}]*',t)
     if not ul or not o or not int(o[1]):return
@@ -144,16 +153,14 @@ def dell_item(url):
     disp=d.get('디스플레이','');inch=re.search(r'(\d\d(?:\.\d)?)\s*(?:인치|형)|(?<!\d)(1\d\.\d)(?!\d)',disp);hz=re.search(r'(\d{2,3})\s*Hz',disp);kg=re.search(r'([\d.]+)\s*kg',has('무게|중량'));wh=re.search(r'([\d.]+)\s*Wh',has('배터리$'),re.I)
     nm=re.sub(r'새로운|게이밍|노트북|투인원|Series|시리즈|\([^)]*\)','',json.loads('"'+re.search(r'"@type":\s*"Product",\s*"name":\s*"((?:[^"\\]|\\.)+)',t)[1]+'"'));model=re.search(r'모델:\s*([\w-]+)',strip(t))
     c=cpu(d.get('프로세서',''));g=d.get('그래픽 카드') or ('Intel Graphics' if brand_cpu(c)=='Intel' else '')  # 항목이 없으면 내장 그래픽
-    return rec(id=dell_id(url),brand='델',name=strip(re.sub(r'^\s*(?!\s|Dell|Alienware)','Dell ',nm)+' '+(model[1] if model else '')),cpu_raw=d.get('프로세서',''),cpu=c,gpu_raw=d.get('그래픽 카드',''),gpu=gpu(g),ram=cap(d.get('메모리')),ssd=cap(d.get('스토리지')),inch=float(inch[1] or inch[2]) if inch else None,panel='OLED' if 'OLED' in disp else 'LCD' if disp else '',hz=int(hz[1]) if hz else None,touch='터치' if '터치' in disp and '터치 미지원' not in disp else '',screen='',wh=float(wh[1]) if wh else None,kg=float(kg[1]) if kg else None,os='윈도우 11' if 'Windows' in d.get('운영 체제','') else '미포함',price=int(o[1]),channel='델 공식몰',link=url)
+    return rec(id='DL-'+url.split('/spd/')[1].replace('/','-'),brand='델',name=strip(re.sub(r'^\s*(?!\s|Dell|Alienware)','Dell ',nm)+' '+(model[1] if model else '')),cpu_raw=d.get('프로세서',''),cpu=c,gpu_raw=d.get('그래픽 카드',''),gpu=gpu(g),ram=cap(d.get('메모리')),ssd=cap(d.get('스토리지')),inch=float(inch[1] or inch[2]) if inch else None,panel='OLED' if 'OLED' in disp else 'LCD' if disp else '',hz=int(hz[1]) if hz else None,touch='터치' if '터치' in disp and '터치 미지원' not in disp else '',screen='',wh=float(wh[1]) if wh else None,kg=float(kg[1]) if kg else None,os='윈도우 11' if 'Windows' in d.get('운영 체제','') else '미포함',price=int(o[1]),channel='델 공식몰',link=url)
 def dell():
-    urls={r['link'] for r in build.load(os.path.join(build.ROOT,'site/data/laptops.json'),{}).get('rows',[]) if r['brand']=='델'}  # 목록이 막히거나 팔고 있는 상품이 목록에서 빠질 때가 있다
+    urls={r['link'] for r in known('델')}  # 목록이 막히거나 팔고 있는 상품이 목록에서 빠질 때가 있다
     for p in range(1,10):
         time.sleep(1);new=set(re.findall(r'https://www\.dell\.com/ko-kr/shop/[\w-]+/spd/[\w-]+(?:/[\w-]+)?',get(f'https://www.dell.com/ko-kr/shop/dell-laptops/scr/laptop?page={p}')));urls|=new
         if len(new)<12:break  # 마지막 쪽. 그다음 쪽은 500 오류를 낸다
-    got={u:dell_item(u) for u in random.sample(sorted(urls),len(urls))}  # 중간에 막히면 나머지는 못 읽으니, 늘 같은 상품이 밀리지 않게 섞는다
-    lost={u for u in urls if u in MISSED or re.sub(r'(/spd/[^/]+)/.*',r'\1',u) in MISSED}  # 기본 주소가 막혔으면 같은 상품인 하위 주소도 쓰지 않는다
-    ok={(r['name'],r['price'],r['cpu'],r['gpu'],r['ram'],r['ssd']):r for u,r in sorted(got.items(),key=lambda x:x[0],reverse=True) if r and u not in lost}  # 같은 구성이 주소만 달리 두 번 나온다
-    return [*ok.values(),*({'id':dell_id(u),'brand':'델','failed':True} for u in lost)]
+    got=[r for r in pmap(dell_item,sorted(urls),1) if re.sub(r'(/spd/[^/]+)/.*',r'\1',r['link']) not in MISSED]  # 기본 주소가 막혔으면 같은 상품인 하위 주소도 쓰지 않는다
+    return list({(r['name'],r['price'],r['cpu'],r['gpu'],r['ram'],r['ssd']):r for r in reversed(got)}.values())  # 같은 구성이 주소만 달리 두 번 나온다
 # ---------- ASUS
 ODIN='https://odinapi.asus.com/recent-data/apiv2/'
 def odin(path):return json.loads(get(ODIN+path) or '{}').get('Result') or {}
@@ -172,16 +179,14 @@ def rog(url):
 def asus():
     L=odin('ShopAPI/ShopFilterResult?PageIndex=1&PageSize=200&ProductLevel1Code=laptops&Sort=Newsest&SystemCode=asus&WebsiteCode=kr&siteID=www').get('ProductList',[])
     best={}  # 색만 다른 같은 구성은 싼 쪽 하나만
-    for r in sorted(sum(pmap(rog,sorted({x['ProductURL'] for x in L if x['PartNo']}),3),[]),key=lambda r:(r['price'],r['id'])):best.setdefault((r['link'],r['cpu'],r['gpu'],r['ram'],r['ssd'],r['screen'],r['os']),r)
+    for r in sorted(sum(pmap(rog,sorted({x['ProductURL'] for x in L if x['PartNo']})),[]),key=lambda r:(r['price'],r['id'])):best.setdefault((r['link'],r['cpu'],r['gpu'],r['ram'],r['ssd'],r['screen'],r['os']),r)
     rest={str(x['ProductID']):x for x in L if not x['PartNo']}
     P={p['ProductID']:p for p in odin('GetPrice?SystemCode=asus&WebsiteCode=kr&ecStatus=true&ProductId='+'%2C'.join(rest)+'&PartNoPage=1&siteID=www').get('ProductList',[])}
     def one(a):
         x,p=a;m=odin(f"PDTechSpecM2List?SystemCode=asus&WebSiteCode=kr&ProductWebPath={x['ProductURL'].rstrip('/').rsplit('/',1)[1]}&particular=3w&siteID=www").get('TechSpec') or []
         # 가격이 '최저가' 하나뿐이라 구성이 여러 개면 어느 사양의 값인지 알 수 없다
         if len(m)==1 and not any('</p><p>' in m[0]['SpecList'].get(k,'') for k in('프로세서','그래픽','메모리','저장장치')):return asus_rec(str(x['ProductID']),strip(x['Name'])+' '+m[0]['Name'],m[0]['SpecList'],int(float(p['Mapping_Price'])),x['ProductURL'])
-    out=list(best.values())+pmap(one,[(x,P[i]) for i,x in rest.items() if P.get(i,{}).get('BuyCode')=='buy' and P[i].get('Mapping_Price')],3)
-    if any(n for h,n in FAIL.items() if h.endswith('asus.com')):raise OSError('일부 페이지 수집 실패')  # 빠진 상품이 사라지지 않게 매장 전체의 직전 자료를 쓴다
-    return out
+    return list(best.values())+pmap(one,[(x,P[i]) for i,x in rest.items() if P.get(i,{}).get('BuyCode')=='buy' and P[i].get('Mapping_Price')])
 # ---------- 레이저
 def razer():
     def one(sku):
@@ -189,12 +194,13 @@ def razer():
         if not p or j.get('stock',{}).get('stockLevelStatus')=='outOfStock':return
         d={c['parentCategoryName']:c['name'] for b in j['baseOptions'] for o in b['options'] if o['code']==sku for c in o['categories'] if 'parentCategoryName' in c};disp=d.get('디스플레이','');hz=re.search(r'(\d+)\s*Hz',disp);nm=j['name'].split(' - ')[0]
         return rec(id='RZ-'+sku,brand='레이저',name=nm+' '+sku,cpu_raw=d.get('프로세서',''),cpu=cpu(d.get('프로세서','')),gpu_raw=d.get('그래픽 카드',''),gpu=gpu(d.get('그래픽 카드','')),ram=cap(d.get('메모리')),ssd=cap(d.get('저장 공간')),inch=num(nm),panel='OLED' if 'OLED' in disp else 'LCD' if disp else '',hz=int(hz[1]) if hz else None,touch='',screen=disp,wh=None,kg=None,os='윈도우 11' if 'Windows' in d.get('OS','') else '미포함',price=int(p['value']),channel='레이저 공식몰',link='https://www.razer.com/kr-kr'+j['url'])
-    return pmap(one,sorted(set(re.findall(r'RZ09-\w+-\w+',get('https://www.razer.com/kr-kr/shop/pc/gaming-laptops')))),3)
+    return pmap(one,sorted(set(re.findall(r'RZ09-\w+-\w+',get('https://www.razer.com/kr-kr/shop/pc/gaming-laptops')))))
 if __name__=='__main__':
     res={};
     with ThreadPoolExecutor(7) as ex:
-        fs={n:ex.submit(f) for n,f in(('HP',hp),('LG',lg),('삼성',samsung),('애플',apple),('델',dell),('ASUS',asus),('레이저',razer))}
-        for n,f in fs.items():
+        fs=[(n,h,ex.submit(f)) for n,h,f in(('HP','hp.com',hp),('LG','lge.co.kr',lg),('삼성','samsung.com',samsung),('애플','apple.com',apple),('델','dell.com',dell),('ASUS','asus.com',asus),('레이저','razer.com',razer))]
+        for n,h,f in fs:
             try:res[n]=f.result()
             except Exception as e:print('오류',n,repr(e),file=sys.stderr);res[n]=[]
+            res[n]+=unread(n,h,res[n])
     print({k:sum(not r.get('failed') for r in v) for k,v in res.items()});json.dump(sum(res.values(),[]),open(sys.argv[1],'w',encoding='utf-8'),ensure_ascii=False,indent=0)
