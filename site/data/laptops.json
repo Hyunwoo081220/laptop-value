@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T14:29+09:00",
+ "updated_at": "2026-12-27T14:32+09:00",
  "scores_checked": "2026-12-26",
  "stores": [
   {
@@ -7,35 +7,35 @@
    "count": 50,
    "kept": 0,
    "ok": true,
-   "checked_at": "2026-12-27T14:29+09:00"
+   "checked_at": "2026-12-27T14:32+09:00"
   },
   {
    "name": "LG",
    "count": 37,
    "kept": 0,
    "ok": true,
-   "checked_at": "2026-12-27T14:29+09:00"
+   "checked_at": "2026-12-27T14:32+09:00"
   },
   {
    "name": "삼성",
    "count": 20,
    "kept": 0,
    "ok": true,
-   "checked_at": "2026-12-27T14:29+09:00"
+   "checked_at": "2026-12-27T14:32+09:00"
   },
   {
    "name": "애플",
    "count": 17,
    "kept": 0,
    "ok": true,
-   "checked_at": "2026-12-27T14:29+09:00"
+   "checked_at": "2026-12-27T14:32+09:00"
   },
   {
    "name": "델",
    "count": 36,
-   "kept": 0,
+   "kept": 10,
    "ok": true,
-   "checked_at": "2026-12-27T14:29+09:00"
+   "checked_at": "2026-12-27T14:32+09:00"
   },
   {
    "name": "ASUS",
@@ -49,7 +49,7 @@
    "count": 3,
    "kept": 0,
    "ok": true,
-   "checked_at": "2026-12-27T14:29+09:00"
+   "checked_at": "2026-12-27T14:32+09:00"
   }
  ],
  "missing": {
@@ -2007,6 +2007,7 @@
    "gpu_type": "외장",
    "cpu_brand": "AMD",
    "arm": "",
+   "kept_since": "2026-12-27T14:29+09:00",
    "cpu_score": 27941,
    "gpu_score": 13931,
    "gpu_est": false,
@@ -2533,6 +2534,7 @@
    "gpu_type": "외장",
    "cpu_brand": "Intel",
    "arm": "",
+   "kept_since": "2026-12-27T14:29+09:00",
    "cpu_score": 23890,
    "gpu_score": 13931,
    "gpu_est": false,
@@ -6674,6 +6676,7 @@
    "gpu_type": "내장",
    "cpu_brand": "Intel",
    "arm": "",
+   "kept_since": "2026-12-27T14:29+09:00",
    "cpu_score": 15382,
    "gpu_score": 3280,
    "gpu_est": false,
@@ -8712,6 +8715,7 @@
    "gpu_type": "내장",
    "cpu_brand": "NVIDIA",
    "arm": "ARM",
+   "kept_since": "2026-12-27T14:29+09:00",
    "cpu_score": 36248,
    "gpu_score": 16318,
    "gpu_est": false,
@@ -9182,6 +9186,7 @@
    "gpu_type": "내장",
    "cpu_brand": "Intel",
    "arm": "",
+   "kept_since": "2026-12-27T14:29+09:00",
    "cpu_score": 18400,
    "gpu_score": 4521,
    "gpu_est": false,
@@ -9703,6 +9708,7 @@
    "gpu_type": "내장",
    "cpu_brand": "Intel",
    "arm": "",
+   "kept_since": "2026-12-27T14:29+09:00",
    "cpu_score": 20317,
    "gpu_score": 3280,
    "gpu_est": false,
@@ -9755,6 +9761,7 @@
    "gpu_type": "내장",
    "cpu_brand": "Intel",
    "arm": "",
+   "kept_since": "2026-12-27T14:29+09:00",
    "cpu_score": 20317,
    "gpu_score": 3280,
    "gpu_est": false,
@@ -9807,6 +9814,7 @@
    "gpu_type": "내장",
    "cpu_brand": "Intel",
    "arm": "",
+   "kept_since": "2026-12-27T14:29+09:00",
    "cpu_score": 19908,
    "gpu_score": 3280,
    "gpu_est": false,
@@ -9859,6 +9867,7 @@
    "gpu_type": "내장",
    "cpu_brand": "Intel",
    "arm": "",
+   "kept_since": "2026-12-27T14:29+09:00",
    "cpu_score": 19908,
    "gpu_score": 3280,
    "gpu_est": false,
@@ -9911,6 +9920,7 @@
    "gpu_type": "내장",
    "cpu_brand": "Intel",
    "arm": "",
+   "kept_since": "2026-12-27T14:29+09:00",
    "cpu_score": 19908,
    "gpu_score": 3280,
    "gpu_est": false,
