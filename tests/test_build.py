@@ -104,10 +104,10 @@ class Names(unittest.TestCase):
                 u = req.full_url
                 if any(u.endswith(x) for x in blocked): raise urllib.error.HTTPError(u, 403, '', None, None)
                 if u.endswith('/gone'): raise urllib.error.HTTPError(u, 404, '', None, None)
-                return io.BytesIO((listing if '?page=' in u else item % u.split('/spd/')[1]).encode())
+                return io.BytesIO((listing if '?page=' in u else item % u.split('/spd/')[1].split('/')[0]).encode())
             with mock.patch.object(c.urllib.request, 'urlopen', fake), mock.patch.object(c.time, 'sleep'), mock.patch.dict(c.FAIL, clear=True), mock.patch.object(c, 'MISSED', set()), \
                  mock.patch.object(c.build, 'load', lambda *a: {'rows': [{'brand': '델', 'link': U + 'known'}, {'brand': 'HP', 'link': 'x'}]}):
                 return sorted((r['id'], r.get('failed', False)) for r in c.dell())
-        self.assertEqual(run(' '.join(U + x for x in ('a', 'b', 'b/v1', 'gone')), ['/b']), [('DL-a', False), ('DL-b', True), ('DL-b-v1', True), ('DL-known', False)])
+        self.assertEqual(run(' '.join(U + x for x in ('a', 'a/v1', 'b', 'b/v1', 'gone')), ['/b']), [('DL-a', False), ('DL-b', True), ('DL-b-v1', True), ('DL-known', False)])
         self.assertEqual(run('', ['?page=1']), [('DL-known', False)])
 if __name__ == '__main__': unittest.main()

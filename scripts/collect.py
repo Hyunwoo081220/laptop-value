@@ -1,5 +1,5 @@
 """HP/LG/삼성/애플/델/ASUS/레이저 공식몰 노트북 수집 -> products.json. 표준 라이브러리만 사용."""
-import re,html,json,os,sys,time,urllib.request
+import re,html,json,os,random,sys,time,urllib.request
 import build
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -150,9 +150,9 @@ def dell():
     for p in range(1,10):
         time.sleep(1);new=set(re.findall(r'https://www\.dell\.com/ko-kr/shop/[\w-]+/spd/[\w-]+(?:/[\w-]+)?',get(f'https://www.dell.com/ko-kr/shop/dell-laptops/scr/laptop?page={p}')));urls|=new
         if len(new)<12:break  # 마지막 쪽. 그다음 쪽은 500 오류를 낸다
-    got=[(u,dell_item(u)) for u in sorted(urls)]
+    got={u:dell_item(u) for u in random.sample(sorted(urls),len(urls))}  # 중간에 막히면 나머지는 못 읽으니, 늘 같은 상품이 밀리지 않게 섞는다
     lost={u for u in urls if u in MISSED or re.sub(r'(/spd/[^/]+)/.*',r'\1',u) in MISSED}  # 기본 주소가 막혔으면 같은 상품인 하위 주소도 쓰지 않는다
-    ok={(r['name'],r['price'],r['cpu'],r['gpu'],r['ram'],r['ssd']):r for u,r in reversed(got) if r and u not in lost}  # 같은 구성이 주소만 달리 두 번 나온다
+    ok={(r['name'],r['price'],r['cpu'],r['gpu'],r['ram'],r['ssd']):r for u,r in sorted(got.items(),key=lambda x:x[0],reverse=True) if r and u not in lost}  # 같은 구성이 주소만 달리 두 번 나온다
     return [*ok.values(),*({'id':dell_id(u),'brand':'델','failed':True} for u in lost)]
 # ---------- ASUS
 ODIN='https://odinapi.asus.com/recent-data/apiv2/'
