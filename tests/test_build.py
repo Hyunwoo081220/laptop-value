@@ -1,4 +1,5 @@
-import datetime, os, sys, unittest
+import datetime, io, json, os, sys, unittest
+from unittest import mock
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../scripts'))
 import build as b, collect as c
 PM = {'cpu': {'C1': 20000, 'C2': 40000}, 'gpu': {'G1': 5000}}
@@ -6,10 +7,18 @@ def P(i, brand='HP', **k): return {'id': i, 'brand': brand, 'name': i, 'cpu': 'C
 NOW = datetime.datetime(2026, 12, 26, 12, tzinfo=datetime.timezone.utc)
 
 class Build(unittest.TestCase):
-    def test_reference_machine_scores_100(self): self.assertAlmostEqual(b.perf(20000, 5000, 16, 512), 100)
+    def test_reference_machine_scores_100(self):
+        for use, w in b.WEIGHTS.items(): self.assertAlmostEqual(b.perf(20000, 5000, 16, 512, w), 100, msg=use)
+    def test_each_use_has_its_own_rank(self):
+        pm = {'cpu': {'C1': 20000}, 'gpu': {'G1': 5000, 'G2': 20000}}
+        rows, _ = b.build([P('사무용'), P('게임용', gpu='G2', price=1700), P('점수없음', cpu='새칩')], pm, {}, 'D1')
+        self.assertEqual({r['id']: {u: s[1] for u, s in r['scores'].items()} for r in rows},
+                         {'게임용': {'기본': 1, '사무·학업': 2, '게임': 1, '영상 편집': 1}, '사무용': {'기본': 2, '사무·학업': 1, '게임': 2, '영상 편집': 2}, '점수없음': {}})
+        self.assertEqual([r['id'] for r in rows], ['게임용', '사무용', '점수없음'])
+        self.assertEqual(rows[0]['scores']['게임'], [280.0, 1, 100.0])
     def test_rank_and_unscored(self):
         rows, miss = b.build([P('a', price=2000), P('b'), P('c', cpu='새칩'), P('d', ssd=None)], PM, {}, '2026-12-26')
-        self.assertEqual([(r['id'], r['rank'], r['value_pct']) for r in rows[:2]], [('b', 1, 100.0), ('a', 2, 50.0)])
+        self.assertEqual([(r['id'], r['scores']['기본']) for r in rows[:2]], [('b', [100.0, 1, 100.0]), ('a', [100.0, 2, 50.0])])
         self.assertEqual({r['id']: r['why'] for r in rows[2:]}, {'c': 'CPU 점수 없음', 'd': '사양 미표시'})
         self.assertEqual(miss['cpu'], ['새칩'])
     def test_new_product_registration(self):
@@ -24,7 +33,7 @@ class Build(unittest.TestCase):
     def test_estimated_gpu_score_is_ranked_and_flagged(self):
         pm = {**PM, 'gpu_est': {'M9 GPU': 5000, 'G1': 1}}
         rows, miss = b.build([P('mac', gpu='M9 GPU'), P('pc')], pm, {}, 'D1')
-        self.assertEqual({r['id']: (r['gpu_score'], r['gpu_est'], r['rank'] is None) for r in rows}, {'mac': (5000, True, False), 'pc': (5000, False, False)})
+        self.assertEqual({r['id']: (r['gpu_score'], r['gpu_est'], not r['scores']) for r in rows}, {'mac': (5000, True, False), 'pc': (5000, False, False)})
         self.assertEqual(miss['gpu'], [])
     def old(self, days): return {'rows': [P(f'l{i}', 'LG', rank=i, why='') for i in range(10)], 'stores': [{'name': 'LG', 'checked_at': (NOW - datetime.timedelta(days=days)).isoformat()}]}
     def test_failed_store_keeps_old(self):
@@ -70,4 +79,13 @@ class Names(unittest.TestCase):
         try: [c.get(f'https://blocked.example/{i}', tries=1) for i in range(20)]
         finally: c.urllib.request.urlopen = real
         self.assertEqual(len(calls), 5)
+    def test_asus_fails_as_a_store_when_one_page_fails(self):
+        pages = json.dumps({'Result': {'ProductList': [{'ProductURL': f'https://rog.asus.com/kr/{i}/', 'PartNo': 'x'} for i in 'ab']}})
+        def run(bad):
+            def fake(req, **k):
+                if bad and req.full_url.endswith(bad): raise OSError('504')
+                return io.BytesIO((pages if 'ShopFilterResult' in req.full_url else '{}' if 'odinapi' in req.full_url else '').encode())
+            with mock.patch.object(c.urllib.request, 'urlopen', fake), mock.patch.object(c.time, 'sleep'), mock.patch.dict(c.FAIL, clear=True): return c.asus()
+        self.assertEqual(run(None), [])
+        with self.assertRaises(OSError): run('/b/spec/')
 if __name__ == '__main__': unittest.main()

@@ -173,7 +173,9 @@ def asus():
         x,p=a;m=odin(f"PDTechSpecM2List?SystemCode=asus&WebSiteCode=kr&ProductWebPath={x['ProductURL'].rstrip('/').rsplit('/',1)[1]}&particular=3w&siteID=www").get('TechSpec') or []
         # 가격이 '최저가' 하나뿐이라 구성이 여러 개면 어느 사양의 값인지 알 수 없다
         if len(m)==1 and not any('</p><p>' in m[0]['SpecList'].get(k,'') for k in('프로세서','그래픽','메모리','저장장치')):return asus_rec(str(x['ProductID']),strip(x['Name'])+' '+m[0]['Name'],m[0]['SpecList'],int(float(p['Mapping_Price'])),x['ProductURL'])
-    return list(best.values())+pmap(one,[(x,P[i]) for i,x in rest.items() if P.get(i,{}).get('BuyCode')=='buy' and P[i].get('Mapping_Price')],3)
+    out=list(best.values())+pmap(one,[(x,P[i]) for i,x in rest.items() if P.get(i,{}).get('BuyCode')=='buy' and P[i].get('Mapping_Price')],3)
+    if any(n for h,n in FAIL.items() if h.endswith('asus.com')):raise OSError('일부 페이지 수집 실패')  # 빠진 상품이 사라지지 않게 매장 전체의 직전 자료를 쓴다
+    return out
 # ---------- 레이저
 def razer():
     def one(sku):
