@@ -1,4 +1,4 @@
-import datetime, io, json, os, sys, unittest
+import datetime, io, json, os, sys, unittest, urllib.error
 from unittest import mock
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../scripts'))
 import build as b, collect as c
@@ -42,6 +42,14 @@ class Build(unittest.TestCase):
     def test_old_store_data_expires(self):
         self.assertEqual(b.merge([], self.old(8), NOW)[0], [])
         self.assertEqual(len(b.merge([P('l0', 'LG')], self.old(8), NOW)[0]), 1)
+    def test_only_failed_items_keep_old_data(self):
+        ago = lambda d: (NOW - datetime.timedelta(days=d)).isoformat()
+        old = {'rows': [P('a', '델', price=1), P('b', '델'), P('c', '델', kept_since=ago(8)), P('d', '델', kept_since=ago(3)), P('팔림', '델')], 'stores': [{'name': '델', 'checked_at': ago(1)}]}
+        out, st = b.merge([P('a', '델', price=2)] + [{'id': i, 'brand': '델', 'failed': True} for i in 'bcdz'], old, NOW)
+        self.assertEqual([(r['id'], r['price'], r.get('kept_since')) for r in out], [('a', 2, None), ('b', 1000, ago(1)), ('d', 1000, ago(3))])
+        self.assertEqual([(s['ok'], s['count'], s['kept']) for s in st if s['name'] == '델'], [(True, 3, 2)])
+        out, st = b.merge([{'id': 'a', 'brand': '델', 'failed': True}], old, NOW)
+        self.assertEqual(([r['id'] for r in out], [s['ok'] for s in st if s['name'] == '델']), (['a', 'b', 'd', '팔림'], [False]))
 
 class Names(unittest.TestCase):
     def test_cpu(self):
@@ -88,4 +96,18 @@ class Names(unittest.TestCase):
             with mock.patch.object(c.urllib.request, 'urlopen', fake), mock.patch.object(c.time, 'sleep'), mock.patch.dict(c.FAIL, clear=True): return c.asus()
         self.assertEqual(run(None), [])
         with self.assertRaises(OSError): run('/b/spec/')
+    def test_dell_reports_pages_it_could_not_read(self):
+        U = 'https://www.dell.com/ko-kr/shop/laptop-computers/spd/'
+        item = '<ul class="specs"><div class="h5 fw-bold mb-0">프로세서</div><p>인텔 코어 5 120U</p></ul>{"@type": "Product", "name": "Dell %s"}{"@type": "Offer", "price": "1000", "availability": "InStock"}'
+        def run(listing, blocked):
+            def fake(req, **k):
+                u = req.full_url
+                if any(u.endswith(x) for x in blocked): raise urllib.error.HTTPError(u, 403, '', None, None)
+                if u.endswith('/gone'): raise urllib.error.HTTPError(u, 404, '', None, None)
+                return io.BytesIO((listing if '?page=' in u else item % u.split('/spd/')[1]).encode())
+            with mock.patch.object(c.urllib.request, 'urlopen', fake), mock.patch.object(c.time, 'sleep'), mock.patch.dict(c.FAIL, clear=True), mock.patch.object(c, 'MISSED', set()), \
+                 mock.patch.object(c.build, 'load', lambda *a: {'rows': [{'brand': '델', 'link': U + 'known'}, {'brand': 'HP', 'link': 'x'}]}):
+                return sorted((r['id'], r.get('failed', False)) for r in c.dell())
+        self.assertEqual(run(' '.join(U + x for x in ('a', 'b', 'b/v1', 'gone')), ['/b']), [('DL-a', False), ('DL-b', True), ('DL-b-v1', True), ('DL-known', False)])
+        self.assertEqual(run('', ['?page=1']), [('DL-known', False)])
 if __name__ == '__main__': unittest.main()

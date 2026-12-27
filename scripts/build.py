@@ -28,18 +28,21 @@ def perf(cpu, gpu, ram, ssd, w):
 
 
 def merge(products, old, now):
-    """매장별로 새 자료를 쓸지 직전 자료를 유지할지 정한다."""
+    """매장별로 새 자료를 쓸지 직전 자료를 유지할지 정한다. failed는 페이지를 못 읽은 상품이라 그 상품만 직전 자료를 쓴다."""
     prev = {s['name']: s for s in old.get('stores', [])}
     out, stores = [], []
     for name in STORES:
-        new = [p for p in products if p['brand'] == name]
-        kept = [{k: v for k, v in r.items() if k not in COMPUTED} for r in old.get('rows', []) if r['brand'] == name]
+        got = [p for p in products if p['brand'] == name]
+        new, failed = [p for p in got if not p.get('failed')], {p['id'] for p in got if p.get('failed')}
         last = prev.get(name, {}).get('checked_at')
-        fresh = last and now - datetime.datetime.fromisoformat(last) < datetime.timedelta(days=KEEP_DAYS)
-        ok = bool(new) and not (fresh and len(new) < len(kept) / 2)
-        rows = new if ok else kept if fresh else []
+        # kept_since: 마지막으로 제대로 읽은 시각. 유지 기간을 상품마다 여기서부터 센다
+        kept = [{**{k: v for k, v in r.items() if k not in COMPUTED}, 'kept_since': r.get('kept_since') or last} for r in old.get('rows', []) if r['brand'] == name]
+        kept = [r for r in kept if r['kept_since'] and now - datetime.datetime.fromisoformat(r['kept_since']) < datetime.timedelta(days=KEEP_DAYS)]
+        held = [r for r in kept if r['id'] in failed]
+        ok = bool(new) and len(new) + len(held) >= len(kept) / 2
+        rows = new + held if ok else kept
         out += rows
-        stores.append({'name': name, 'count': len(rows), 'ok': ok, 'checked_at': now.isoformat(timespec='minutes') if ok else last})
+        stores.append({'name': name, 'count': len(rows), 'kept': len(held) if ok else 0, 'ok': ok, 'checked_at': now.isoformat(timespec='minutes') if ok else last})
     return out, stores
 
 
@@ -88,7 +91,7 @@ def main(src):
     save(seenf, seen)
     new = [r['name'] for r in rows if r['id'] not in before and r['first_seen']]
     print(f"## 수집 결과\n\n상품 {len(rows)}개, 순위 {sum(bool(r['scores']) for r in rows)}개, 새 상품 {len(new)}개\n")
-    for s in stores: print(f"- {s['name']}: {s['count']}개" + ('' if s['ok'] else f" (이번 수집 실패, {s['checked_at']} 자료 유지)"))
+    for s in stores: print(f"- {s['name']}: {s['count']}개" + (f" (이번 수집 실패, {s['checked_at']} 자료 유지)" if not s['ok'] else f" (그중 {s['kept']}개는 페이지를 못 읽어 직전 자료 유지)" if s['kept'] else ''))
     if new: print('\n새 상품: ' + ', '.join(new))
     if any(missing.values()): print('\n점수를 추가할 부품: ' + json.dumps(missing, ensure_ascii=False))
     for s in stores:

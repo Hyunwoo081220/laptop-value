@@ -125,7 +125,7 @@ function peek(r, from) {
     const v = ROWS.map(q => q[k]).filter(q => q != null), hi = Math.max(...v), w = q => Math.max(1.5, q / hi * 100) + '%', tr = el('div', 'track'), u = el('u'); if (r[k] != null) { const i = el('i'); i.style.width = w(r[k]); tr.append(i); } u.style.left = w(median(v)); tr.append(u);
     bars.append(el('span', 'mut', t), tr, el('span', '', r[k] == null ? '표시 없음' : f(r[k]) + (k === 'gpu_score' && r.gpu_est ? ' 추정' : '')));
   }
-  const dl = el('dl'); for (const [t, v] of [['CPU', r.cpu], ['그래픽', r.gpu && `${r.gpu} (${r.gpu_type})`], ['화면', [r.inch && r.inch + '인치', r.screen || r.panel, r.touch].filter(Boolean).join(' · ')], ['운영체제', r.os === '미포함' ? '없음 (윈도우 별도)' : r.os], ['성능 점수', r.perf && r.perf.toFixed(1)], ['구성', r.bundle && '사은품이 포함된 묶음상품'], ['등록일', r.first_seen], ['순위 없음', r.why]]) if (v) dl.append(el('dt', '', t), el('dd', '', v));
+  const dl = el('dl'); for (const [t, v] of [['CPU', r.cpu], ['그래픽', r.gpu && `${r.gpu} (${r.gpu_type})`], ['화면', [r.inch && r.inch + '인치', r.screen || r.panel, r.touch].filter(Boolean).join(' · ')], ['운영체제', r.os === '미포함' ? '없음 (윈도우 별도)' : r.os], ['성능 점수', r.perf && r.perf.toFixed(1)], ['구성', r.bundle && '사은품이 포함된 묶음상품'], ['등록일', r.first_seen], ['가격 확인', r.kept_since && when(r.kept_since) + ' (이후 수집 실패)'], ['순위 없음', r.why]]) if (v) dl.append(el('dt', '', t), el('dd', '', v));
   P.replaceChildren(el('div', 'pk-top', el('span', '', r.rank ? rankText(r) : '순위 없음'), x), h, el('div', 'pk-price', won(r.price)), a, bars, el('p', 'mut', '세로선은 전체 노트북의 중간값입니다.'), dl);
   P.hidden = false; P.scrollTop = 0; x.focus({ preventScroll: true }); mark(); plot();
 }
@@ -156,7 +156,7 @@ function render() {
 const go = (f, w = '기본', s = 'value') => { st = structuredClone(f); use = w; sort = s; $('#q').value = ''; score(); render(); };
 function start(d) {
   ROWS = d.rows; WEIGHTS = d.weights; $('#n').textContent = nf(ROWS.length); $('#stamp').textContent = when(d.updated_at) + ' 갱신'; $('#pm').textContent = d.scores_checked;
-  $('#stores').replaceChildren(...d.stores.map(s => el('li', '', `${s.name} ${s.count}개`, el('span', '', when(s.checked_at) + (s.ok ? '' : ' · 최근 수집 실패')))));
+  $('#stores').replaceChildren(...d.stores.map(s => el('li', '', `${s.name} ${s.count}개`, el('span', '', when(s.checked_at) + (!s.ok ? ' · 최근 수집 실패' : s.kept ? ` · ${s.kept}개는 이전 가격` : '')))));
   $('#weights').append(...Object.entries(WEIGHTS).map(([t, w]) => el('li', '', t, el('span', '', weightText(w)))));
   $('#sort').append(...Object.entries(SORT).map(([k, [t]]) => new Option(t, k))); $('#sort').onchange = e => { sort = e.target.value; render(); };
   $('#views').append(...VIEWS.map(([t, ...v]) => { const b = el('button', '', t); b.type = 'button'; b.onclick = () => go(...v); return b; }));

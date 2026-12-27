@@ -1,16 +1,19 @@
 """HP/LG/삼성/애플/델/ASUS/레이저 공식몰 노트북 수집 -> products.json. 표준 라이브러리만 사용."""
-import re,html,json,sys,time,urllib.request
+import re,html,json,os,sys,time,urllib.request
+import build
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 UA={'User-Agent':'laptop-price-tracker/1.0','Accept-Language':'ko-KR'}
-FAIL=Counter()
+FAIL=Counter();MISSED=set()  # 매장별 실패 횟수, 404가 아닌 이유로 못 읽은 주소
 def get(u,tries=3):
     host=u.split('/')[2]
-    if FAIL[host]>=5:return ''  # 막힌 매장에 계속 요청하다 전체 작업이 시간 초과되지 않게
+    if FAIL[host]>=5:MISSED.add(u);return ''  # 막힌 매장에 계속 요청하다 전체 작업이 시간 초과되지 않게
     for i in range(tries):
         try:return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=30).read().decode('utf-8','replace')
         except Exception as e:
-            if i==tries-1:FAIL[host]+=getattr(e,'code',0)!=404;print('실패',u,e,file=sys.stderr);return ''
+            if i==tries-1:
+                if getattr(e,'code',0)!=404:FAIL[host]+=1;MISSED.add(u)
+                print('실패',u,e,file=sys.stderr);return ''
             time.sleep(2*(i+1))
 def pmap(f,xs,n=8):
     with ThreadPoolExecutor(n) as ex:return [r for r in ex.map(f,xs) if r]
@@ -132,22 +135,25 @@ def apple():
         return rec(id='AP-'+re.sub(r'\W+','',f'{nm}{m[0]}')[:0]+f'{"air" if "에어" in nm else "pro" if "프로" in nm else "neo"}{m[1]}-{m[2].replace(" ","")}-{m[3]}-{m[4]}-{r}-{s}',brand='애플',name=f'애플 {nm} {m[1]} {m[2]} ({m[3]}C/{m[4]}C) {r}GB',cpu_raw=c,cpu=c,gpu_raw=f'{m[2]} {m[4]}코어 GPU',gpu=f'{m[2]} {m[4]}코어 GPU',ram=r,ssd=s,inch=float(m[1]),panel='LCD',hz=120 if '프로' in nm else 60,touch='',screen='',wh=wh,kg=kg,os='macOS',price=int(float(p[1])),channel='애플 공식몰',link=href)
     return pmap(one,out.values())
 # ---------- 델
+dell_id=lambda url:'DL-'+url.split('/spd/')[1].replace('/','-')
 def dell_item(url):
-    t=html.unescape(get(url));ul=re.search(r'<ul class="specs.*?</ul>',t,re.S);o=re.search(r'"@type":\s*"Offer"[^}]*?"price":\s*"(\d+)[^}]*?InStock[^}]*',t)
+    time.sleep(1);t=html.unescape(get(url));ul=re.search(r'<ul class="specs.*?</ul>',t,re.S);o=re.search(r'"@type":\s*"Offer"[^}]*?"price":\s*"(\d+)[^}]*?InStock[^}]*',t)
     if not ul or not o or not int(o[1]):return
     d={strip(k).split(' *')[0]:strip(v) for k,v in re.findall(r'<div class="h5 fw-bold mb-0">(.*?)</div>.*?<p>(.*?)</p>',ul[0],re.S)}
     has=lambda k:' '.join(v for n,v in d.items() if re.search(k,n))  # 제품군마다 항목 이름이 조금씩 다르다
     disp=d.get('디스플레이','');inch=re.search(r'(\d\d(?:\.\d)?)\s*(?:인치|형)|(?<!\d)(1\d\.\d)(?!\d)',disp);hz=re.search(r'(\d{2,3})\s*Hz',disp);kg=re.search(r'([\d.]+)\s*kg',has('무게|중량'));wh=re.search(r'([\d.]+)\s*Wh',has('배터리$'),re.I)
     nm=re.sub(r'새로운|게이밍|노트북|투인원|Series|시리즈|\([^)]*\)','',json.loads('"'+re.search(r'"@type":\s*"Product",\s*"name":\s*"((?:[^"\\]|\\.)+)',t)[1]+'"'));model=re.search(r'모델:\s*([\w-]+)',strip(t))
     c=cpu(d.get('프로세서',''));g=d.get('그래픽 카드') or ('Intel Graphics' if brand_cpu(c)=='Intel' else '')  # 항목이 없으면 내장 그래픽
-    return rec(id='DL-'+url.split('/spd/')[1].replace('/','-'),brand='델',name=strip(re.sub(r'^\s*(?!\s|Dell|Alienware)','Dell ',nm)+' '+(model[1] if model else '')),cpu_raw=d.get('프로세서',''),cpu=c,gpu_raw=d.get('그래픽 카드',''),gpu=gpu(g),ram=cap(d.get('메모리')),ssd=cap(d.get('스토리지')),inch=float(inch[1] or inch[2]) if inch else None,panel='OLED' if 'OLED' in disp else 'LCD' if disp else '',hz=int(hz[1]) if hz else None,touch='터치' if '터치' in disp and '터치 미지원' not in disp else '',screen='',wh=float(wh[1]) if wh else None,kg=float(kg[1]) if kg else None,os='윈도우 11' if 'Windows' in d.get('운영 체제','') else '미포함',price=int(o[1]),channel='델 공식몰',link=url)
+    return rec(id=dell_id(url),brand='델',name=strip(re.sub(r'^\s*(?!\s|Dell|Alienware)','Dell ',nm)+' '+(model[1] if model else '')),cpu_raw=d.get('프로세서',''),cpu=c,gpu_raw=d.get('그래픽 카드',''),gpu=gpu(g),ram=cap(d.get('메모리')),ssd=cap(d.get('스토리지')),inch=float(inch[1] or inch[2]) if inch else None,panel='OLED' if 'OLED' in disp else 'LCD' if disp else '',hz=int(hz[1]) if hz else None,touch='터치' if '터치' in disp and '터치 미지원' not in disp else '',screen='',wh=float(wh[1]) if wh else None,kg=float(kg[1]) if kg else None,os='윈도우 11' if 'Windows' in d.get('운영 체제','') else '미포함',price=int(o[1]),channel='델 공식몰',link=url)
 def dell():
-    urls=set()
+    urls={r['link'] for r in build.load(os.path.join(build.ROOT,'site/data/laptops.json'),{}).get('rows',[]) if r['brand']=='델'}  # 목록이 막히거나 팔고 있는 상품이 목록에서 빠질 때가 있다
     for p in range(1,10):
-        new=set(re.findall(r'https://www\.dell\.com/ko-kr/shop/[\w-]+/spd/[\w-]+(?:/[\w-]+)?',get(f'https://www.dell.com/ko-kr/shop/dell-laptops/scr/laptop?page={p}')))
-        urls|=new
+        time.sleep(1);new=set(re.findall(r'https://www\.dell\.com/ko-kr/shop/[\w-]+/spd/[\w-]+(?:/[\w-]+)?',get(f'https://www.dell.com/ko-kr/shop/dell-laptops/scr/laptop?page={p}')));urls|=new
         if len(new)<12:break  # 마지막 쪽. 그다음 쪽은 500 오류를 낸다
-    return list({(r['name'],r['price'],r['cpu'],r['gpu'],r['ram'],r['ssd']):r for r in reversed(pmap(dell_item,sorted(urls),3))}.values())  # 같은 구성이 주소만 달리 두 번 나온다
+    got=[(u,dell_item(u)) for u in sorted(urls)]
+    lost={u for u in urls if u in MISSED or re.sub(r'(/spd/[^/]+)/.*',r'\1',u) in MISSED}  # 기본 주소가 막혔으면 같은 상품인 하위 주소도 쓰지 않는다
+    ok={(r['name'],r['price'],r['cpu'],r['gpu'],r['ram'],r['ssd']):r for u,r in reversed(got) if r and u not in lost}  # 같은 구성이 주소만 달리 두 번 나온다
+    return [*ok.values(),*({'id':dell_id(u),'brand':'델','failed':True} for u in lost)]
 # ---------- ASUS
 ODIN='https://odinapi.asus.com/recent-data/apiv2/'
 def odin(path):return json.loads(get(ODIN+path) or '{}').get('Result') or {}
@@ -191,4 +197,4 @@ if __name__=='__main__':
         for n,f in fs.items():
             try:res[n]=f.result()
             except Exception as e:print('오류',n,repr(e),file=sys.stderr);res[n]=[]
-    print({k:len(v) for k,v in res.items()});json.dump(sum(res.values(),[]),open(sys.argv[1],'w',encoding='utf-8'),ensure_ascii=False,indent=0)
+    print({k:sum(not r.get('failed') for r in v) for k,v in res.items()});json.dump(sum(res.values(),[]),open(sys.argv[1],'w',encoding='utf-8'),ensure_ascii=False,indent=0)
