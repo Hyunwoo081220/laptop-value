@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-31T15:40+09:00",
+ "updated_at": "2027-01-01T04:57+09:00",
  "scores_checked": "2026-12-26",
  "stores": [
   {
@@ -7,34 +7,34 @@
    "count": 53,
    "kept": 0,
    "ok": true,
-   "checked_at": "2026-12-31T15:40+09:00"
+   "checked_at": "2027-01-01T04:57+09:00"
   },
   {
    "name": "LG",
    "count": 35,
    "kept": 0,
    "ok": true,
-   "checked_at": "2026-12-31T15:40+09:00"
+   "checked_at": "2027-01-01T04:57+09:00"
   },
   {
    "name": "삼성",
-   "count": 20,
+   "count": 27,
    "kept": 0,
    "ok": true,
-   "checked_at": "2026-12-31T15:40+09:00"
+   "checked_at": "2027-01-01T04:57+09:00"
   },
   {
    "name": "애플",
    "count": 17,
    "kept": 0,
    "ok": true,
-   "checked_at": "2026-12-31T15:40+09:00"
+   "checked_at": "2027-01-01T04:57+09:00"
   },
   {
    "name": "델",
    "count": 20,
-   "kept": 17,
-   "ok": true,
+   "kept": 0,
+   "ok": false,
    "checked_at": "2026-12-31T15:40+09:00"
   },
   {
@@ -42,14 +42,14 @@
    "count": 31,
    "kept": 0,
    "ok": true,
-   "checked_at": "2026-12-31T15:40+09:00"
+   "checked_at": "2027-01-01T04:57+09:00"
   },
   {
    "name": "레이저",
    "count": 3,
    "kept": 0,
    "ok": true,
-   "checked_at": "2026-12-31T15:40+09:00"
+   "checked_at": "2027-01-01T04:57+09:00"
   }
  ],
  "missing": {
@@ -125,7 +125,7 @@
     ],
     "사무·학업": [
      178.1,
-     14,
+     16,
      77.1
     ],
     "게임": [
@@ -159,7 +159,7 @@
    "wh": 90.0,
    "kg": 2.5,
    "os": "미포함",
-   "price": 4299000,
+   "price": 4249000,
    "channel": "ASUS 공식몰",
    "link": "https://rog.asus.com/kr/laptops/rog-strix/rog-strix-g16-2025-g614/spec/",
    "gpu_type": "외장",
@@ -173,22 +173,74 @@
     "기본": [
      296.9,
      2,
-     97.8
+     98.9
     ],
     "사무·학업": [
      207.9,
-     23,
-     73.3
+     21,
+     74.1
     ],
     "게임": [
      365.0,
-     2,
-     96.3
+     3,
+     97.4
     ],
     "영상 편집": [
      299.9,
      2,
-     96.3
+     97.5
+    ]
+   },
+   "why": ""
+  },
+  {
+   "id": "AS-90NR0KW7-M00910",
+   "brand": "ASUS",
+   "name": "ASUS ROG Strix G16 G614PM-TS171W",
+   "cpu_raw": "AMD Ryzen™ 9 8940HX Processor 2.4GHz (80MB Cache, up to 5.3GHz, 16 cores, 32 Threads)",
+   "cpu": "Ryzen 9 8940HX",
+   "gpu_raw": "NVIDIA® GeForce RTX™ 5060 Laptop GPU, ROG Boost:1610MHz at 115W (1560MHz Boost Clock+50MHz OC, 100W+15W Dynamic Boost), 8GB GDDR7",
+   "gpu": "RTX 5060",
+   "ram": 16,
+   "ssd": 1024,
+   "inch": 16.0,
+   "panel": "LCD",
+   "hz": 300,
+   "touch": "",
+   "screen": "",
+   "wh": 90.0,
+   "kg": 2.5,
+   "os": "윈도우 11",
+   "price": 3399000,
+   "channel": "ASUS 공식몰",
+   "link": "https://rog.asus.com/kr/laptops/rog-strix/rog-strix-g16-2025-g614/spec/",
+   "gpu_type": "외장",
+   "cpu_brand": "AMD",
+   "arm": "",
+   "cpu_score": 49431,
+   "gpu_score": 16787,
+   "gpu_est": false,
+   "first_seen": "",
+   "scores": {
+    "기본": [
+     235.0,
+     3,
+     97.9
+    ],
+    "사무·학업": [
+     175.6,
+     13,
+     78.3
+    ],
+    "게임": [
+     279.5,
+     4,
+     93.3
+    ],
+    "영상 편집": [
+     236.5,
+     3,
+     96.1
     ]
    },
    "why": ""
@@ -224,35 +276,35 @@
    "scores": {
     "기본": [
      263.9,
-     3,
+     4,
      93.5
     ],
     "사무·학업": [
      191.5,
-     24,
+     28,
      72.5
     ],
     "게임": [
      316.9,
-     4,
+     6,
      89.9
     ],
     "영상 편집": [
      265.2,
-     3,
+     5,
      91.6
     ]
    },
    "why": ""
   },
   {
-   "id": "AS-90NR0KW7-M00910",
+   "id": "AS-90NR0NJ7-M008K0",
    "brand": "ASUS",
-   "name": "ASUS ROG Strix G16 G614PM-TS171W",
+   "name": "ASUS ROG Strix G16 G614PR-TS126",
    "cpu_raw": "AMD Ryzen™ 9 8940HX Processor 2.4GHz (80MB Cache, up to 5.3GHz, 16 cores, 32 Threads)",
    "cpu": "Ryzen 9 8940HX",
-   "gpu_raw": "NVIDIA® GeForce RTX™ 5060 Laptop GPU, ROG Boost:1610MHz at 115W (1560MHz Boost Clock+50MHz OC, 100W+15W Dynamic Boost), 8GB GDDR7",
-   "gpu": "RTX 5060",
+   "gpu_raw": "NVIDIA® GeForce RTX™ 5070 Ti Laptop GPU, ROG Boost: 1565MHz* at 140W (1515MHz Boost Clock+50MHz OC, 115W+25W Dynamic Boost), 12GB GDDR7",
+   "gpu": "RTX 5070 Ti",
    "ram": 16,
    "ssd": 1024,
    "inch": 16.0,
@@ -262,37 +314,37 @@
    "screen": "",
    "wh": 90.0,
    "kg": 2.5,
-   "os": "윈도우 11",
-   "price": 3599000,
+   "os": "미포함",
+   "price": 4049000,
    "channel": "ASUS 공식몰",
    "link": "https://rog.asus.com/kr/laptops/rog-strix/rog-strix-g16-2025-g614/spec/",
    "gpu_type": "외장",
    "cpu_brand": "AMD",
    "arm": "",
    "cpu_score": 49431,
-   "gpu_score": 16787,
+   "gpu_score": 22537,
    "gpu_est": false,
    "first_seen": "",
    "scores": {
     "기본": [
-     235.0,
-     4,
-     92.5
+     263.8,
+     5,
+     92.2
     ],
     "사무·학업": [
-     175.6,
-     19,
-     73.9
+     181.4,
+     40,
+     67.9
     ],
     "게임": [
-     279.5,
-     8,
-     88.1
+     348.5,
+     2,
+     97.6
     ],
     "영상 편집": [
-     236.5,
+     276.8,
      4,
-     90.7
+     94.4
     ]
    },
    "why": ""
@@ -329,7 +381,7 @@
    "scores": {
     "기본": [
      74.7,
-     5,
+     6,
      88.2
     ],
     "사무·학업": [
@@ -381,7 +433,7 @@
    "scores": {
     "기본": [
      135.4,
-     6,
+     7,
      87.6
     ],
     "사무·학업": [
@@ -398,58 +450,6 @@
      137.7,
      8,
      86.8
-    ]
-   },
-   "why": ""
-  },
-  {
-   "id": "AS-90NR0NJ7-M008K0",
-   "brand": "ASUS",
-   "name": "ASUS ROG Strix G16 G614PR-TS126",
-   "cpu_raw": "AMD Ryzen™ 9 8940HX Processor 2.4GHz (80MB Cache, up to 5.3GHz, 16 cores, 32 Threads)",
-   "cpu": "Ryzen 9 8940HX",
-   "gpu_raw": "NVIDIA® GeForce RTX™ 5070 Ti Laptop GPU, ROG Boost: 1565MHz* at 140W (1515MHz Boost Clock+50MHz OC, 115W+25W Dynamic Boost), 12GB GDDR7",
-   "gpu": "RTX 5070 Ti",
-   "ram": 16,
-   "ssd": 1024,
-   "inch": 16.0,
-   "panel": "LCD",
-   "hz": 300,
-   "touch": "",
-   "screen": "",
-   "wh": 90.0,
-   "kg": 2.5,
-   "os": "미포함",
-   "price": 4399000,
-   "channel": "ASUS 공식몰",
-   "link": "https://rog.asus.com/kr/laptops/rog-strix/rog-strix-g16-2025-g614/spec/",
-   "gpu_type": "외장",
-   "cpu_brand": "AMD",
-   "arm": "",
-   "cpu_score": 49431,
-   "gpu_score": 22537,
-   "gpu_est": false,
-   "first_seen": "",
-   "scores": {
-    "기본": [
-     263.8,
-     7,
-     84.9
-    ],
-    "사무·학업": [
-     181.4,
-     55,
-     62.5
-    ],
-    "게임": [
-     348.5,
-     5,
-     89.9
-    ],
-    "영상 편집": [
-     276.8,
-     7,
-     86.9
     ]
    },
    "why": ""
@@ -491,17 +491,17 @@
     ],
     "사무·학업": [
      147.0,
-     40,
+     45,
      67.1
     ],
     "게임": [
      260.5,
-     7,
+     8,
      89.0
     ],
     "영상 편집": [
      210.7,
-     6,
+     7,
      87.6
     ]
    },
@@ -543,7 +543,7 @@
     ],
     "사무·학업": [
      61.7,
-     10,
+     11,
      78.6
     ],
     "게임": [
@@ -596,17 +596,17 @@
     ],
     "사무·학업": [
      149.4,
-     52,
+     59,
      63.2
     ],
     "게임": [
      289.5,
-     3,
+     5,
      91.7
     ],
     "영상 편집": [
      227.6,
-     5,
+     6,
      87.8
     ]
    },
@@ -649,7 +649,7 @@
     ],
     "사무·학업": [
      147.0,
-     48,
+     54,
      65.5
     ],
     "게임": [
@@ -807,7 +807,7 @@
     ],
     "사무·학업": [
      127.0,
-     15,
+     17,
      76.0
     ],
     "게임": [
@@ -860,12 +860,12 @@
     ],
     "사무·학업": [
      149.4,
-     61,
+     71,
      61.5
     ],
     "게임": [
      289.5,
-     6,
+     7,
      89.2
     ],
     "영상 편집": [
@@ -912,7 +912,7 @@
     ],
     "사무·학업": [
      118.2,
-     25,
+     30,
      71.9
     ],
     "게임": [
@@ -922,7 +922,7 @@
     ],
     "영상 편집": [
      144.7,
-     14,
+     15,
      80.3
     ]
    },
@@ -970,13 +970,65 @@
     ],
     "게임": [
      73.6,
-     49,
+     51,
      57.6
     ],
     "영상 편집": [
      79.9,
      18,
      76.1
+    ]
+   },
+   "why": ""
+  },
+  {
+   "id": "AS-90NR0QK7-M008Z0",
+   "brand": "ASUS",
+   "name": "ASUS ROG Strix G16 G614PW-TS172",
+   "cpu_raw": "AMD Ryzen™ 9 8940HX Processor 2.4GHz (80MB Cache, up to 5.3GHz, 16 cores, 32 Threads)",
+   "cpu": "Ryzen 9 8940HX",
+   "gpu_raw": "NVIDIA® GeForce RTX™ 5080 Laptop GPU, ROG Boost: 1550MHz at 175W (1500MHz Boost Clock+50MHz OC, 150W+25W Dynamic Boost), 16GB GDDR7",
+   "gpu": "RTX 5080",
+   "ram": 16,
+   "ssd": 1024,
+   "inch": 16.0,
+   "panel": "LCD",
+   "hz": 300,
+   "touch": "",
+   "screen": "",
+   "wh": 90.0,
+   "kg": 2.55,
+   "os": "미포함",
+   "price": 5199000,
+   "channel": "ASUS 공식몰",
+   "link": "https://rog.asus.com/kr/laptops/rog-strix/rog-strix-g16-2025-g614/spec/",
+   "gpu_type": "외장",
+   "cpu_brand": "AMD",
+   "arm": "",
+   "cpu_score": 49431,
+   "gpu_score": 26402,
+   "gpu_est": false,
+   "first_seen": "",
+   "scores": {
+    "기본": [
+     283.1,
+     18,
+     77.1
+    ],
+    "사무·학업": [
+     185.3,
+     104,
+     54.0
+    ],
+    "게임": [
+     394.9,
+     10,
+     86.1
+    ],
+    "영상 편집": [
+     303.8,
+     14,
+     80.7
     ]
    },
    "why": ""
@@ -1012,12 +1064,12 @@
    "scores": {
     "기본": [
      177.7,
-     18,
+     19,
      76.5
     ],
     "사무·학업": [
      143.5,
-     44,
+     48,
      66.1
     ],
     "게임": [
@@ -1064,12 +1116,12 @@
    "scores": {
     "기본": [
      224.9,
-     19,
+     20,
      76.0
     ],
     "사무·학업": [
      181.3,
-     47,
+     52,
      65.6
     ],
     "게임": [
@@ -1081,58 +1133,6 @@
      222.4,
      23,
      73.3
-    ]
-   },
-   "why": ""
-  },
-  {
-   "id": "AS-90NR0QK7-M008Z0",
-   "brand": "ASUS",
-   "name": "ASUS ROG Strix G16 G614PW-TS172",
-   "cpu_raw": "AMD Ryzen™ 9 8940HX Processor 2.4GHz (80MB Cache, up to 5.3GHz, 16 cores, 32 Threads)",
-   "cpu": "Ryzen 9 8940HX",
-   "gpu_raw": "NVIDIA® GeForce RTX™ 5080 Laptop GPU, ROG Boost: 1550MHz at 175W (1500MHz Boost Clock+50MHz OC, 150W+25W Dynamic Boost), 16GB GDDR7",
-   "gpu": "RTX 5080",
-   "ram": 16,
-   "ssd": 1024,
-   "inch": 16.0,
-   "panel": "LCD",
-   "hz": 300,
-   "touch": "",
-   "screen": "",
-   "wh": 90.0,
-   "kg": 2.55,
-   "os": "미포함",
-   "price": 5299000,
-   "channel": "ASUS 공식몰",
-   "link": "https://rog.asus.com/kr/laptops/rog-strix/rog-strix-g16-2025-g614/spec/",
-   "gpu_type": "외장",
-   "cpu_brand": "AMD",
-   "arm": "",
-   "cpu_score": 49431,
-   "gpu_score": 26402,
-   "gpu_est": false,
-   "first_seen": "",
-   "scores": {
-    "기본": [
-     283.1,
-     20,
-     75.7
-    ],
-    "사무·학업": [
-     185.3,
-     103,
-     53.0
-    ],
-    "게임": [
-     394.9,
-     10,
-     84.5
-    ],
-    "영상 편집": [
-     303.8,
-     15,
-     79.2
     ]
    },
    "why": ""
@@ -1173,7 +1173,7 @@
     ],
     "사무·학업": [
      123.2,
-     32,
+     36,
      69.1
     ],
     "게임": [
@@ -1231,12 +1231,12 @@
     ],
     "게임": [
      97.6,
-     94,
+     97,
      45.4
     ],
     "영상 편집": [
      113.5,
-     49,
+     53,
      64.3
     ]
    },
@@ -1279,12 +1279,12 @@
     ],
     "사무·학업": [
      65.5,
-     17,
+     20,
      74.8
     ],
     "게임": [
      67.1,
-     51,
+     54,
      57.3
     ],
     "영상 편집": [
@@ -1331,7 +1331,7 @@
     ],
     "사무·학업": [
      67.7,
-     20,
+     23,
      73.8
     ],
     "게임": [
@@ -1389,7 +1389,7 @@
     ],
     "게임": [
      90.5,
-     84,
+     86,
      47.8
     ],
     "영상 편집": [
@@ -1441,7 +1441,7 @@
     ],
     "게임": [
      83.4,
-     69,
+     72,
      52.6
     ],
     "영상 편집": [
@@ -1488,12 +1488,12 @@
     ],
     "사무·학업": [
      68.8,
-     13,
+     15,
      77.3
     ],
     "게임": [
      66.9,
-     56,
+     59,
      56.2
     ],
     "영상 편집": [
@@ -1540,7 +1540,7 @@
     ],
     "사무·학업": [
      219.4,
-     95,
+     102,
      54.5
     ],
     "게임": [
@@ -1592,7 +1592,7 @@
     ],
     "사무·학업": [
      127.0,
-     35,
+     39,
      68.0
     ],
     "게임": [
@@ -1644,7 +1644,7 @@
     ],
     "사무·학업": [
      199.6,
-     67,
+     77,
      60.6
     ],
     "게임": [
@@ -1696,7 +1696,7 @@
     ],
     "사무·학업": [
      215.5,
-     88,
+     96,
      56.3
     ],
     "게임": [
@@ -1748,7 +1748,7 @@
     ],
     "사무·학업": [
      152.3,
-     51,
+     57,
      63.5
     ],
     "게임": [
@@ -1801,7 +1801,7 @@
     ],
     "사무·학업": [
      153.5,
-     28,
+     33,
      70.5
     ],
     "게임": [
@@ -1853,7 +1853,7 @@
     ],
     "사무·학업": [
      219.4,
-     105,
+     112,
      52.8
     ],
     "게임": [
@@ -1865,6 +1865,58 @@
      328.4,
      26,
      72.0
+    ]
+   },
+   "why": ""
+  },
+  {
+   "id": "SS-NT740VJK-KC38G",
+   "brand": "삼성",
+   "name": "삼성 갤럭시 북6 NT740VJK-KC38G",
+   "cpu_raw": "Intel® Core™ 3 processor 304",
+   "cpu": "Core 3 304",
+   "gpu_raw": "Intel® Graphics",
+   "gpu": "Intel Graphics",
+   "ram": 8,
+   "ssd": 256,
+   "inch": 14.0,
+   "panel": "",
+   "hz": null,
+   "touch": "",
+   "screen": "",
+   "wh": null,
+   "kg": null,
+   "os": "윈도우 11",
+   "price": 1246000,
+   "channel": "삼성닷컴",
+   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT740VJK-KC38G",
+   "gpu_type": "내장",
+   "cpu_brand": "Intel",
+   "arm": "",
+   "cpu_score": 12209,
+   "gpu_score": 3280,
+   "gpu_est": false,
+   "first_seen": "",
+   "scores": {
+    "기본": [
+     61.4,
+     35,
+     69.8
+    ],
+    "사무·학업": [
+     59.2,
+     29,
+     72.0
+    ],
+    "게임": [
+     63.1,
+     53,
+     57.5
+    ],
+    "영상 편집": [
+     61.3,
+     40,
+     68.0
     ]
    },
    "why": ""
@@ -1901,12 +1953,12 @@
    "scores": {
     "기본": [
      266.8,
-     35,
+     36,
      69.6
     ],
     "사무·학업": [
      195.3,
-     96,
+     103,
      54.5
     ],
     "게임": [
@@ -1954,12 +2006,12 @@
    "scores": {
     "기본": [
      311.4,
-     36,
+     37,
      69.0
     ],
     "사무·학업": [
      219.4,
-     109,
+     116,
      52.0
     ],
     "게임": [
@@ -2006,22 +2058,22 @@
    "scores": {
     "기본": [
      92.2,
-     37,
+     38,
      68.7
     ],
     "사무·학업": [
      98.9,
-     9,
+     10,
      78.9
     ],
     "게임": [
      79.8,
-     85,
+     87,
      47.6
     ],
     "영상 편집": [
      88.5,
-     48,
+     52,
      64.4
     ]
    },
@@ -2058,12 +2110,12 @@
    "scores": {
     "기본": [
      146.7,
-     38,
+     39,
      68.3
     ],
     "사무·학업": [
      132.0,
-     46,
+     50,
      65.8
     ],
     "게임": [
@@ -2075,6 +2127,110 @@
      152.2,
      34,
      69.1
+    ]
+   },
+   "why": ""
+  },
+  {
+   "id": "SS-NT960XJG-KC71G",
+   "brand": "삼성",
+   "name": "삼성 갤럭시 북6 프로 NT960XJG-KC71G",
+   "cpu_raw": "Intel® Core™ Ultra X7 processor 358H",
+   "cpu": "Ultra X7 358H",
+   "gpu_raw": "Intel® Arc™ Graphics (16인치-2)",
+   "gpu": "Intel Arc B390",
+   "ram": 16,
+   "ssd": 512,
+   "inch": 16.0,
+   "panel": "",
+   "hz": null,
+   "touch": "",
+   "screen": "",
+   "wh": null,
+   "kg": null,
+   "os": "윈도우 11",
+   "price": 3210000,
+   "channel": "삼성닷컴",
+   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT960XJG-KC71G",
+   "gpu_type": "내장",
+   "cpu_brand": "Intel",
+   "arm": "",
+   "cpu_score": 33486,
+   "gpu_score": 9021,
+   "gpu_est": false,
+   "first_seen": "",
+   "scores": {
+    "기본": [
+     153.8,
+     40,
+     67.9
+    ],
+    "사무·학업": [
+     131.0,
+     67,
+     61.8
+    ],
+    "게임": [
+     165.1,
+     47,
+     58.3
+    ],
+    "영상 편집": [
+     151.7,
+     46,
+     65.3
+    ]
+   },
+   "why": ""
+  },
+  {
+   "id": "SS-NT960XJG-KC71S",
+   "brand": "삼성",
+   "name": "삼성 갤럭시 북6 프로 NT960XJG-KC71S",
+   "cpu_raw": "Intel® Core™ Ultra X7 processor 358H",
+   "cpu": "Ultra X7 358H",
+   "gpu_raw": "Intel® Arc™ Graphics (16인치-2)",
+   "gpu": "Intel Arc B390",
+   "ram": 16,
+   "ssd": 512,
+   "inch": 16.0,
+   "panel": "",
+   "hz": null,
+   "touch": "",
+   "screen": "",
+   "wh": null,
+   "kg": null,
+   "os": "윈도우 11",
+   "price": 3210000,
+   "channel": "삼성닷컴",
+   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT960XJG-KC71S",
+   "gpu_type": "내장",
+   "cpu_brand": "Intel",
+   "arm": "",
+   "cpu_score": 33486,
+   "gpu_score": 9021,
+   "gpu_est": false,
+   "first_seen": "",
+   "scores": {
+    "기본": [
+     153.8,
+     41,
+     67.9
+    ],
+    "사무·학업": [
+     131.0,
+     68,
+     61.8
+    ],
+    "게임": [
+     165.1,
+     48,
+     58.3
+    ],
+    "영상 편집": [
+     151.7,
+     47,
+     65.3
     ]
    },
    "why": ""
@@ -2110,22 +2266,22 @@
    "scores": {
     "기본": [
      76.4,
-     39,
+     42,
      67.7
     ],
     "사무·학업": [
      82.7,
-     11,
+     12,
      78.3
     ],
     "게임": [
      71.9,
-     72,
+     75,
      51.0
     ],
     "영상 편집": [
      76.6,
-     43,
+     45,
      66.1
     ]
    },
@@ -2163,12 +2319,12 @@
    "scores": {
     "기본": [
      266.8,
-     40,
+     43,
      67.5
     ],
     "사무·학업": [
      195.3,
-     104,
+     111,
      52.8
     ],
     "게임": [
@@ -2215,12 +2371,12 @@
    "scores": {
     "기본": [
      142.9,
-     41,
+     44,
      67.5
     ],
     "사무·학업": [
      123.2,
-     58,
+     65,
      62.2
     ],
     "게임": [
@@ -2230,8 +2386,60 @@
     ],
     "영상 편집": [
      147.2,
-     40,
+     41,
      67.8
+    ]
+   },
+   "why": ""
+  },
+  {
+   "id": "SS-NT740VJK-KC58G",
+   "brand": "삼성",
+   "name": "삼성 갤럭시 북6 NT740VJK-KC58G",
+   "cpu_raw": "Intel® Core™ 5 processor 315",
+   "cpu": "Core 5 315",
+   "gpu_raw": "Intel® Graphics",
+   "gpu": "Intel Graphics",
+   "ram": 8,
+   "ssd": 256,
+   "inch": 14.0,
+   "panel": "",
+   "hz": null,
+   "touch": "",
+   "screen": "",
+   "wh": null,
+   "kg": null,
+   "os": "윈도우 11",
+   "price": 1386000,
+   "channel": "삼성닷컴",
+   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT740VJK-KC58G",
+   "gpu_type": "내장",
+   "cpu_brand": "Intel",
+   "arm": "",
+   "cpu_score": 14026,
+   "gpu_score": 3280,
+   "gpu_est": false,
+   "first_seen": "",
+   "scores": {
+    "기본": [
+     66.0,
+     45,
+     67.4
+    ],
+    "사무·학업": [
+     62.8,
+     37,
+     68.7
+    ],
+    "게임": [
+     65.4,
+     68,
+     53.5
+    ],
+    "영상 편집": [
+     64.5,
+     54,
+     64.3
     ]
    },
    "why": ""
@@ -2268,12 +2476,12 @@
    "scores": {
     "기본": [
      311.4,
-     42,
+     46,
      66.9
     ],
     "사무·학업": [
      219.4,
-     116,
+     124,
      50.4
     ],
     "게임": [
@@ -2285,6 +2493,58 @@
      328.4,
      37,
      68.8
+    ]
+   },
+   "why": ""
+  },
+  {
+   "id": "SS-NT740VJK-KC31G",
+   "brand": "삼성",
+   "name": "삼성 갤럭시 북6 NT740VJK-KC31G",
+   "cpu_raw": "Intel® Core™ 3 processor 304",
+   "cpu": "Core 3 304",
+   "gpu_raw": "Intel® Graphics",
+   "gpu": "Intel Graphics",
+   "ram": 16,
+   "ssd": 256,
+   "inch": 14.0,
+   "panel": "",
+   "hz": null,
+   "touch": "",
+   "screen": "",
+   "wh": null,
+   "kg": null,
+   "os": "윈도우 11",
+   "price": 1469000,
+   "channel": "삼성닷컴",
+   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT740VJK-KC31G",
+   "gpu_type": "내장",
+   "cpu_brand": "Intel",
+   "arm": "",
+   "cpu_score": 12209,
+   "gpu_score": 3280,
+   "gpu_est": false,
+   "first_seen": "",
+   "scores": {
+    "기본": [
+     68.9,
+     47,
+     66.4
+    ],
+    "사무·학업": [
+     76.7,
+     9,
+     79.1
+    ],
+    "게임": [
+     68.1,
+     71,
+     52.6
+    ],
+    "영상 편집": [
+     71.3,
+     43,
+     67.0
     ]
    },
    "why": ""
@@ -2321,12 +2581,12 @@
    "scores": {
     "기본": [
      154.4,
-     43,
+     48,
      66.1
     ],
     "사무·학업": [
      116.7,
-     99,
+     107,
      53.5
     ],
     "게임": [
@@ -2373,12 +2633,12 @@
    "scores": {
     "기본": [
      185.2,
-     44,
+     49,
      66.0
     ],
     "사무·학업": [
      161.0,
-     62,
+     72,
      61.4
     ],
     "게임": [
@@ -2388,7 +2648,7 @@
     ],
     "영상 편집": [
      190.3,
-     42,
+     44,
      66.2
     ]
    },
@@ -2425,22 +2685,22 @@
    "scores": {
     "기본": [
      137.2,
-     45,
+     50,
      65.6
     ],
     "사무·학업": [
      119.4,
-     64,
+     74,
      61.1
     ],
     "게임": [
      151.4,
-     47,
+     49,
      58.0
     ],
     "영상 편집": [
      138.1,
-     46,
+     50,
      64.4
     ]
    },
@@ -2477,22 +2737,22 @@
    "scores": {
     "기본": [
      137.2,
-     46,
+     51,
      65.6
     ],
     "사무·학업": [
      119.4,
-     65,
+     75,
      61.1
     ],
     "게임": [
      151.4,
-     48,
+     50,
      58.0
     ],
     "영상 편집": [
      138.1,
-     47,
+     51,
      64.4
     ]
    },
@@ -2530,22 +2790,22 @@
    "scores": {
     "기본": [
      91.4,
-     47,
+     52,
      65.4
     ],
     "사무·학업": [
      101.3,
-     12,
+     14,
      77.5
     ],
     "게임": [
      79.4,
-     93,
+     96,
      45.5
     ],
     "영상 편집": [
      88.7,
-     60,
+     63,
      61.9
     ]
    },
@@ -2583,12 +2843,12 @@
    "scores": {
     "기본": [
      321.6,
-     48,
+     53,
      65.2
     ],
     "사무·학업": [
      221.5,
-     128,
+     135,
      48.0
     ],
     "게임": [
@@ -2598,7 +2858,7 @@
     ],
     "영상 편집": [
      342.7,
-     41,
+     42,
      67.7
     ]
    },
@@ -2636,36 +2896,36 @@
    "scores": {
     "기본": [
      88.9,
-     49,
+     54,
      64.9
     ],
     "사무·학업": [
      96.3,
-     16,
+     19,
      75.2
     ],
     "게임": [
      78.1,
-     91,
+     94,
      45.7
     ],
     "영상 편집": [
      86.2,
-     61,
+     64,
      61.4
     ]
    },
    "why": ""
   },
   {
-   "id": "SS-NT740VJK-KC38G",
+   "id": "SS-NT740VJK-KC51G",
    "brand": "삼성",
-   "name": "삼성 갤럭시 북6 NT740VJK-KC38G",
-   "cpu_raw": "Intel® Core™ 3 processor 304",
-   "cpu": "Core 3 304",
+   "name": "삼성 갤럭시 북6 NT740VJK-KC51G",
+   "cpu_raw": "Intel® Core™ 5 processor 315",
+   "cpu": "Core 5 315",
    "gpu_raw": "Intel® Graphics",
    "gpu": "Intel Graphics",
-   "ram": 8,
+   "ram": 16,
    "ssd": 256,
    "inch": 14.0,
    "panel": "",
@@ -2675,103 +2935,51 @@
    "wh": null,
    "kg": null,
    "os": "윈도우 11",
-   "price": 1340000,
+   "price": 1609000,
    "channel": "삼성닷컴",
-   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT740VJK-KC38G",
+   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT740VJK-KC51G",
    "gpu_type": "내장",
    "cpu_brand": "Intel",
    "arm": "",
-   "cpu_score": 12209,
+   "cpu_score": 14026,
    "gpu_score": 3280,
    "gpu_est": false,
    "first_seen": "",
    "scores": {
     "기본": [
-     61.4,
-     50,
-     64.9
+     73.5,
+     55,
+     64.7
     ],
     "사무·학업": [
-     59.2,
-     41,
-     66.9
+     80.3,
+     18,
+     75.6
     ],
     "게임": [
-     63.1,
-     66,
-     53.4
+     70.4,
+     77,
+     49.6
     ],
     "영상 편집": [
-     61.3,
-     53,
-     63.2
-    ]
-   },
-   "why": ""
-  },
-  {
-   "id": "SS-NT960XJG-KC71G",
-   "brand": "삼성",
-   "name": "삼성 갤럭시 북6 프로 NT960XJG-KC71G",
-   "cpu_raw": "Intel® Core™ Ultra X7 processor 358H",
-   "cpu": "Ultra X7 358H",
-   "gpu_raw": "Intel® Arc™ Graphics (16인치-2)",
-   "gpu": "Intel Arc B390",
-   "ram": 16,
-   "ssd": 512,
-   "inch": 16.0,
-   "panel": "",
-   "hz": null,
-   "touch": "",
-   "screen": "",
-   "wh": null,
-   "kg": null,
-   "os": "윈도우 11",
-   "price": 3360000,
-   "channel": "삼성닷컴",
-   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT960XJG-KC71G",
-   "gpu_type": "내장",
-   "cpu_brand": "Intel",
-   "arm": "",
-   "cpu_score": 33486,
-   "gpu_score": 9021,
-   "gpu_est": false,
-   "first_seen": "",
-   "scores": {
-    "기본": [
-     153.8,
-     51,
-     64.8
-    ],
-    "사무·학업": [
-     131.0,
-     75,
-     59.1
-    ],
-    "게임": [
-     165.1,
-     57,
-     55.7
-    ],
-    "영상 편집": [
-     151.7,
+     74.5,
      56,
-     62.4
+     63.9
     ]
    },
    "why": ""
   },
   {
-   "id": "SS-NT960XJG-KC71S",
+   "id": "SS-NT740VJG-KC51G",
    "brand": "삼성",
-   "name": "삼성 갤럭시 북6 프로 NT960XJG-KC71S",
-   "cpu_raw": "Intel® Core™ Ultra X7 processor 358H",
-   "cpu": "Ultra X7 358H",
-   "gpu_raw": "Intel® Arc™ Graphics (16인치-2)",
-   "gpu": "Intel Arc B390",
+   "name": "삼성 갤럭시 북6 NT740VJG-KC51G",
+   "cpu_raw": "Intel® Core™ Ultra 5 processor 325",
+   "cpu": "Ultra 5 325",
+   "gpu_raw": "Intel® Graphics",
+   "gpu": "Intel Graphics",
    "ram": 16,
-   "ssd": 512,
-   "inch": 16.0,
+   "ssd": 256,
+   "inch": 14.0,
    "panel": "",
    "hz": null,
    "touch": "",
@@ -2779,9 +2987,113 @@
    "wh": null,
    "kg": null,
    "os": "윈도우 11",
-   "price": 3360000,
+   "price": 1885000,
    "channel": "삼성닷컴",
-   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT960XJG-KC71S",
+   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT740VJG-KC51G",
+   "gpu_type": "내장",
+   "cpu_brand": "Intel",
+   "arm": "",
+   "cpu_score": 19005,
+   "gpu_score": 3280,
+   "gpu_est": false,
+   "first_seen": "2027-01-01",
+   "scores": {
+    "기본": [
+     85.9,
+     56,
+     64.5
+    ],
+    "사무·학업": [
+     90.3,
+     26,
+     72.6
+    ],
+    "게임": [
+     76.6,
+     91,
+     46.1
+    ],
+    "영상 편집": [
+     83.2,
+     67,
+     61.0
+    ]
+   },
+   "why": ""
+  },
+  {
+   "id": "SS-NT740VJG-KC51S",
+   "brand": "삼성",
+   "name": "삼성 갤럭시 북6 NT740VJG-KC51S",
+   "cpu_raw": "Intel® Core™ Ultra 5 processor 325",
+   "cpu": "Ultra 5 325",
+   "gpu_raw": "Intel® Graphics",
+   "gpu": "Intel Graphics",
+   "ram": 16,
+   "ssd": 256,
+   "inch": 14.0,
+   "panel": "",
+   "hz": null,
+   "touch": "",
+   "screen": "",
+   "wh": null,
+   "kg": null,
+   "os": "윈도우 11",
+   "price": 1885000,
+   "channel": "삼성닷컴",
+   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT740VJG-KC51S",
+   "gpu_type": "내장",
+   "cpu_brand": "Intel",
+   "arm": "",
+   "cpu_score": 19005,
+   "gpu_score": 3280,
+   "gpu_est": false,
+   "first_seen": "2027-01-01",
+   "scores": {
+    "기본": [
+     85.9,
+     57,
+     64.5
+    ],
+    "사무·학업": [
+     90.3,
+     27,
+     72.6
+    ],
+    "게임": [
+     76.6,
+     92,
+     46.1
+    ],
+    "영상 편집": [
+     83.2,
+     68,
+     61.0
+    ]
+   },
+   "why": ""
+  },
+  {
+   "id": "SS-NT940XJG-KL72S",
+   "brand": "삼성",
+   "name": "삼성 갤럭시 북6 프로 NT940XJG-KL72S",
+   "cpu_raw": "Intel® Core™ Ultra X7 processor 358H",
+   "cpu": "Ultra X7 358H",
+   "gpu_raw": "Intel® Arc™ Graphics (14인치-3)",
+   "gpu": "Intel Arc B390",
+   "ram": 32,
+   "ssd": 512,
+   "inch": 14.0,
+   "panel": "",
+   "hz": null,
+   "touch": "",
+   "screen": "",
+   "wh": null,
+   "kg": null,
+   "os": "윈도우 11",
+   "price": 3540000,
+   "channel": "삼성닷컴",
+   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT940XJG-KL72S",
    "gpu_type": "내장",
    "cpu_brand": "Intel",
    "arm": "",
@@ -2791,24 +3103,24 @@
    "first_seen": "",
    "scores": {
     "기본": [
-     153.8,
-     52,
-     64.8
+     161.3,
+     58,
+     64.5
     ],
     "사무·학업": [
-     131.0,
-     76,
-     59.1
+     148.5,
+     58,
+     63.5
     ],
     "게임": [
-     165.1,
-     58,
-     55.7
+     170.1,
+     67,
+     54.5
     ],
     "영상 편집": [
-     151.7,
-     57,
-     62.4
+     161.7,
+     59,
+     63.1
     ]
    },
    "why": ""
@@ -2845,22 +3157,22 @@
    "scores": {
     "기본": [
      138.0,
-     53,
+     59,
      63.7
     ],
     "사무·학업": [
      150.0,
-     18,
+     22,
      74.0
     ],
     "게임": [
      103.9,
-     122,
+     126,
      38.4
     ],
     "영상 편집": [
      126.0,
-     79,
+     82,
      56.7
     ]
    },
@@ -2898,22 +3210,22 @@
    "scores": {
     "기본": [
      134.2,
-     54,
+     60,
      63.4
     ],
     "사무·학업": [
      141.3,
-     26,
+     31,
      71.4
     ],
     "게임": [
      101.4,
-     123,
+     127,
      38.3
     ],
     "영상 편집": [
      121.0,
-     85,
+     88,
      55.7
     ]
    },
@@ -2951,75 +3263,23 @@
    "scores": {
     "기본": [
      115.3,
-     55,
+     61,
      63.3
     ],
     "사무·학업": [
      112.6,
-     43,
+     47,
      66.1
     ],
     "게임": [
      106.5,
-     86,
+     88,
      46.9
     ],
     "영상 편집": [
      110.3,
-     68,
+     72,
      59.1
-    ]
-   },
-   "why": ""
-  },
-  {
-   "id": "SS-NT740VJK-KC58G",
-   "brand": "삼성",
-   "name": "삼성 갤럭시 북6 NT740VJK-KC58G",
-   "cpu_raw": "Intel® Core™ 5 processor 315",
-   "cpu": "Core 5 315",
-   "gpu_raw": "Intel® Graphics",
-   "gpu": "Intel Graphics",
-   "ram": 8,
-   "ssd": 256,
-   "inch": 14.0,
-   "panel": "",
-   "hz": null,
-   "touch": "",
-   "screen": "",
-   "wh": null,
-   "kg": null,
-   "os": "윈도우 11",
-   "price": 1490000,
-   "channel": "삼성닷컴",
-   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT740VJK-KC58G",
-   "gpu_type": "내장",
-   "cpu_brand": "Intel",
-   "arm": "",
-   "cpu_score": 14026,
-   "gpu_score": 3280,
-   "gpu_est": false,
-   "first_seen": "",
-   "scores": {
-    "기본": [
-     66.0,
-     56,
-     62.7
-    ],
-    "사무·학업": [
-     62.8,
-     50,
-     63.9
-    ],
-    "게임": [
-     65.4,
-     75,
-     49.8
-    ],
-    "영상 편집": [
-     64.5,
-     66,
-     59.8
     ]
    },
    "why": ""
@@ -3056,12 +3316,12 @@
    "scores": {
     "기본": [
      321.6,
-     57,
+     62,
      62.5
     ],
     "사무·학업": [
      221.5,
-     134,
+     141,
      46.0
     ],
     "게임": [
@@ -3071,7 +3331,7 @@
     ],
     "영상 편집": [
      342.7,
-     45,
+     49,
      64.9
     ]
    },
@@ -3108,22 +3368,22 @@
    "scores": {
     "기본": [
      137.2,
-     58,
+     63,
      62.5
     ],
     "사무·학업": [
      119.4,
-     79,
+     87,
      58.2
     ],
     "게임": [
      151.4,
-     61,
+     62,
      55.2
     ],
     "영상 편집": [
      138.1,
-     62,
+     65,
      61.3
     ]
    },
@@ -3160,22 +3420,22 @@
    "scores": {
     "기본": [
      137.2,
-     59,
+     64,
      62.5
     ],
     "사무·학업": [
      119.4,
-     80,
+     88,
      58.2
     ],
     "게임": [
      151.4,
-     62,
+     63,
      55.2
     ],
     "영상 편집": [
      138.1,
-     63,
+     66,
      61.3
     ]
    },
@@ -3212,22 +3472,22 @@
    "scores": {
     "기본": [
      124.8,
-     60,
+     65,
      62.3
     ],
     "사무·학업": [
      116.7,
-     57,
+     64,
      62.3
     ],
     "게임": [
      122.4,
-     79,
+     80,
      48.9
     ],
     "영상 편집": [
      121.1,
-     70,
+     74,
      58.9
     ]
    },
@@ -3264,22 +3524,22 @@
    "scores": {
     "기본": [
      146.7,
-     61,
+     66,
      62.2
     ],
     "사무·학업": [
      132.0,
-     68,
+     79,
      59.9
     ],
     "게임": [
      168.6,
-     52,
+     55,
      57.3
     ],
     "영상 편집": [
      152.2,
-     54,
+     60,
      62.9
     ]
    },
@@ -3316,12 +3576,12 @@
    "scores": {
     "기본": [
      311.4,
-     62,
+     67,
      62.1
     ],
     "사무·학업": [
      219.4,
-     132,
+     139,
      46.8
     ],
     "게임": [
@@ -3331,23 +3591,23 @@
     ],
     "영상 편집": [
      328.4,
-     51,
+     57,
      63.9
     ]
    },
    "why": ""
   },
   {
-   "id": "SS-NT940XJG-KL72S",
+   "id": "SS-NT960XJG-KL72G",
    "brand": "삼성",
-   "name": "삼성 갤럭시 북6 프로 NT940XJG-KL72S",
+   "name": "삼성 갤럭시 북6 프로 NT960XJG-KL72G",
    "cpu_raw": "Intel® Core™ Ultra X7 processor 358H",
    "cpu": "Ultra X7 358H",
-   "gpu_raw": "Intel® Arc™ Graphics (14인치-3)",
+   "gpu_raw": "Intel® Arc™ Graphics (14인치-2)",
    "gpu": "Intel Arc B390",
    "ram": 32,
    "ssd": 512,
-   "inch": 14.0,
+   "inch": 16.0,
    "panel": "",
    "hz": null,
    "touch": "",
@@ -3357,7 +3617,7 @@
    "os": "윈도우 11",
    "price": 3690000,
    "channel": "삼성닷컴",
-   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT940XJG-KL72S",
+   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT960XJG-KL72G",
    "gpu_type": "내장",
    "cpu_brand": "Intel",
    "arm": "",
@@ -3368,75 +3628,23 @@
    "scores": {
     "기본": [
      161.3,
-     63,
+     68,
      61.9
     ],
     "사무·학업": [
      148.5,
-     66,
+     76,
      61.0
     ],
     "게임": [
      170.1,
-     71,
+     74,
      52.3
     ],
     "영상 편집": [
      161.7,
-     65,
+     70,
      60.5
-    ]
-   },
-   "why": ""
-  },
-  {
-   "id": "SS-NT740VJK-KC31G",
-   "brand": "삼성",
-   "name": "삼성 갤럭시 북6 NT740VJK-KC31G",
-   "cpu_raw": "Intel® Core™ 3 processor 304",
-   "cpu": "Core 3 304",
-   "gpu_raw": "Intel® Graphics",
-   "gpu": "Intel Graphics",
-   "ram": 16,
-   "ssd": 256,
-   "inch": 14.0,
-   "panel": "",
-   "hz": null,
-   "touch": "",
-   "screen": "",
-   "wh": null,
-   "kg": null,
-   "os": "윈도우 11",
-   "price": 1580000,
-   "channel": "삼성닷컴",
-   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT740VJK-KC31G",
-   "gpu_type": "내장",
-   "cpu_brand": "Intel",
-   "arm": "",
-   "cpu_score": 12209,
-   "gpu_score": 3280,
-   "gpu_est": false,
-   "first_seen": "",
-   "scores": {
-    "기본": [
-     68.9,
-     64,
-     61.8
-    ],
-    "사무·학업": [
-     76.7,
-     21,
-     73.5
-    ],
-    "게임": [
-     68.1,
-     78,
-     48.9
-    ],
-    "영상 편집": [
-     71.3,
-     58,
-     62.3
     ]
    },
    "why": ""
@@ -3472,12 +3680,12 @@
    "scores": {
     "기본": [
      221.6,
-     65,
+     69,
      61.5
     ],
     "사무·학업": [
      169.2,
-     118,
+     126,
      50.3
     ],
     "게임": [
@@ -3487,8 +3695,60 @@
     ],
     "영상 편집": [
      240.4,
-     44,
+     48,
      65.1
+    ]
+   },
+   "why": ""
+  },
+  {
+   "id": "SS-NT740VJK-KC51Y",
+   "brand": "삼성",
+   "name": "삼성 갤럭시 북6 NT740VJK-KC51Y",
+   "cpu_raw": "Intel® Core™ 5 processor 315",
+   "cpu": "Core 5 315",
+   "gpu_raw": "Intel® Graphics",
+   "gpu": "Intel Graphics",
+   "ram": 16,
+   "ssd": 512,
+   "inch": 14.0,
+   "panel": "",
+   "hz": null,
+   "touch": "",
+   "screen": "",
+   "wh": null,
+   "kg": null,
+   "os": "윈도우 11",
+   "price": 1772000,
+   "channel": "삼성닷컴",
+   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT740VJK-KC51Y",
+   "gpu_type": "내장",
+   "cpu_brand": "Intel",
+   "arm": "",
+   "cpu_score": 14026,
+   "gpu_score": 3280,
+   "gpu_est": false,
+   "first_seen": "",
+   "scores": {
+    "기본": [
+     76.5,
+     70,
+     61.1
+    ],
+    "사무·학업": [
+     86.3,
+     24,
+     73.8
+    ],
+    "게임": [
+     71.9,
+     93,
+     46.0
+    ],
+    "영상 편집": [
+     77.5,
+     71,
+     60.4
     ]
    },
    "why": ""
@@ -3525,22 +3785,22 @@
    "scores": {
     "기본": [
      64.4,
-     66,
+     71,
      60.5
     ],
     "사무·학업": [
      65.2,
-     49,
+     55,
      65.5
     ],
     "게임": [
      64.6,
-     80,
+     81,
      48.6
     ],
     "영상 편집": [
      64.3,
-     69,
+     73,
      58.9
     ]
    },
@@ -3577,12 +3837,12 @@
    "scores": {
     "기본": [
      204.5,
-     67,
+     72,
      60.3
     ],
     "사무·학업": [
      162.7,
-     111,
+     118,
      51.4
     ],
     "게임": [
@@ -3592,7 +3852,7 @@
     ],
     "영상 편집": [
      219.9,
-     52,
+     58,
      63.3
     ]
    },
@@ -3629,12 +3889,12 @@
    "scores": {
     "기본": [
      216.5,
-     68,
+     73,
      60.1
     ],
     "사무·학업": [
      165.1,
-     123,
+     130,
      49.1
     ],
     "게임": [
@@ -3644,60 +3904,8 @@
     ],
     "영상 편집": [
      236.8,
-     50,
+     55,
      64.1
-    ]
-   },
-   "why": ""
-  },
-  {
-   "id": "SS-NT740VJK-KC51G",
-   "brand": "삼성",
-   "name": "삼성 갤럭시 북6 NT740VJK-KC51G",
-   "cpu_raw": "Intel® Core™ 5 processor 315",
-   "cpu": "Core 5 315",
-   "gpu_raw": "Intel® Graphics",
-   "gpu": "Intel Graphics",
-   "ram": 16,
-   "ssd": 256,
-   "inch": 14.0,
-   "panel": "",
-   "hz": null,
-   "touch": "",
-   "screen": "",
-   "wh": null,
-   "kg": null,
-   "os": "윈도우 11",
-   "price": 1730000,
-   "channel": "삼성닷컴",
-   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT740VJK-KC51G",
-   "gpu_type": "내장",
-   "cpu_brand": "Intel",
-   "arm": "",
-   "cpu_score": 14026,
-   "gpu_score": 3280,
-   "gpu_est": false,
-   "first_seen": "",
-   "scores": {
-    "기본": [
-     73.5,
-     69,
-     60.1
-    ],
-    "사무·학업": [
-     80.3,
-     29,
-     70.3
-    ],
-    "게임": [
-     70.4,
-     90,
-     46.2
-    ],
-    "영상 편집": [
-     74.5,
-     67,
-     59.5
     ]
    },
    "why": ""
@@ -3734,22 +3942,22 @@
    "scores": {
     "기본": [
      95.0,
-     70,
+     74,
      59.8
     ],
     "사무·학업": [
      108.8,
-     22,
+     25,
      73.3
     ],
     "게임": [
      85.0,
-     109,
+     112,
      42.9
     ],
     "영상 편집": [
      94.8,
-     74,
+     78,
      58.2
     ]
    },
@@ -3786,22 +3994,22 @@
    "scores": {
     "기본": [
      85.9,
-     71,
+     75,
      59.8
     ],
     "사무·학업": [
      90.3,
-     38,
+     43,
      67.2
     ],
     "게임": [
      76.6,
-     111,
+     113,
      42.7
     ],
     "영상 편집": [
      83.2,
-     81,
+     84,
      56.5
     ]
    },
@@ -3838,22 +4046,22 @@
    "scores": {
     "기본": [
      85.9,
-     72,
+     76,
      59.8
     ],
     "사무·학업": [
      90.3,
-     39,
+     44,
      67.2
     ],
     "게임": [
      76.6,
-     112,
+     114,
      42.7
     ],
     "영상 편집": [
      83.2,
-     82,
+     85,
      56.5
     ]
    },
@@ -3891,75 +4099,23 @@
    "scores": {
     "기본": [
      138.0,
-     73,
+     77,
      59.8
     ],
     "사무·학업": [
      150.0,
-     30,
+     34,
      69.5
     ],
     "게임": [
      103.9,
-     135,
+     139,
      36.0
     ],
     "영상 편집": [
      126.0,
-     99,
+     101,
      53.2
-    ]
-   },
-   "why": ""
-  },
-  {
-   "id": "SS-NT960XJG-KL72G",
-   "brand": "삼성",
-   "name": "삼성 갤럭시 북6 프로 NT960XJG-KL72G",
-   "cpu_raw": "Intel® Core™ Ultra X7 processor 358H",
-   "cpu": "Ultra X7 358H",
-   "gpu_raw": "Intel® Arc™ Graphics (14인치-2)",
-   "gpu": "Intel Arc B390",
-   "ram": 32,
-   "ssd": 512,
-   "inch": 16.0,
-   "panel": "",
-   "hz": null,
-   "touch": "",
-   "screen": "",
-   "wh": null,
-   "kg": null,
-   "os": "윈도우 11",
-   "price": 3840000,
-   "channel": "삼성닷컴",
-   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT960XJG-KL72G",
-   "gpu_type": "내장",
-   "cpu_brand": "Intel",
-   "arm": "",
-   "cpu_score": 33486,
-   "gpu_score": 9021,
-   "gpu_est": false,
-   "first_seen": "",
-   "scores": {
-    "기본": [
-     161.3,
-     74,
-     59.5
-    ],
-    "사무·학업": [
-     148.5,
-     78,
-     58.6
-    ],
-    "게임": [
-     170.1,
-     73,
-     50.2
-    ],
-    "영상 편집": [
-     161.7,
-     75,
-     58.2
     ]
    },
    "why": ""
@@ -3996,22 +4152,22 @@
    "scores": {
     "기본": [
      90.1,
-     75,
+     78,
      59.4
     ],
     "사무·학업": [
      96.2,
-     36,
+     41,
      67.8
     ],
     "게임": [
      82.0,
-     103,
+     106,
      43.3
     ],
     "영상 편집": [
      88.3,
-     78,
+     81,
      56.7
     ]
    },
@@ -4048,12 +4204,12 @@
    "scores": {
     "기본": [
      221.6,
-     76,
+     79,
      59.2
     ],
     "사무·학업": [
      169.2,
-     127,
+     134,
      48.4
     ],
     "게임": [
@@ -4063,7 +4219,7 @@
     ],
     "영상 편집": [
      240.4,
-     55,
+     61,
      62.6
     ]
    },
@@ -4101,22 +4257,22 @@
    "scores": {
     "기본": [
      163.6,
-     77,
+     80,
      58.7
     ],
     "사무·학업": [
      153.3,
-     77,
+     86,
      58.8
     ],
     "게임": [
      171.3,
-     76,
+     78,
      49.2
     ],
     "영상 편집": [
      164.1,
-     77,
+     80,
      57.4
     ]
    },
@@ -4153,22 +4309,22 @@
    "scores": {
     "기본": [
      287.7,
-     78,
+     81,
      58.3
     ],
     "사무·학업": [
      218.8,
-     131,
+     138,
      47.4
     ],
     "게임": [
      350.0,
-     54,
+     57,
      56.8
     ],
     "영상 편집": [
      294.7,
-     73,
+     77,
      58.2
     ]
    },
@@ -4205,22 +4361,22 @@
    "scores": {
     "기본": [
      168.5,
-     79,
+     82,
      58.2
     ],
     "사무·학업": [
      160.9,
-     72,
+     83,
      59.5
     ],
     "게임": [
      162.0,
-     99,
+     102,
      44.8
     ],
     "영상 편집": [
      163.2,
-     91,
+     94,
      55.0
     ]
    },
@@ -4258,22 +4414,22 @@
    "scores": {
     "기본": [
      78.3,
-     80,
+     83,
      58.1
     ],
     "사무·학업": [
      89.7,
-     27,
+     32,
      71.2
     ],
     "게임": [
      76.0,
-     95,
+     98,
      45.2
     ],
     "영상 편집": [
      80.7,
-     72,
+     76,
      58.4
     ]
    },
@@ -4310,12 +4466,12 @@
    "scores": {
     "기본": [
      191.9,
-     81,
+     84,
      57.8
     ],
     "사무·학업": [
      152.7,
-     121,
+     129,
      49.2
     ],
     "게임": [
@@ -4325,8 +4481,60 @@
     ],
     "영상 편집": [
      211.1,
-     59,
+     62,
      62.0
+    ]
+   },
+   "why": ""
+  },
+  {
+   "id": "SS-NT960XJG-KD72G",
+   "brand": "삼성",
+   "name": "삼성 갤럭시 북6 프로 NT960XJG-KD72G",
+   "cpu_raw": "Intel® Core™ Ultra X7 processor 358H",
+   "cpu": "Ultra X7 358H",
+   "gpu_raw": "Intel® Arc™ Graphics (16인치-1)",
+   "gpu": "Intel Arc B390",
+   "ram": 32,
+   "ssd": 1024,
+   "inch": 16.0,
+   "panel": "",
+   "hz": null,
+   "touch": "",
+   "screen": "",
+   "wh": null,
+   "kg": null,
+   "os": "윈도우 11",
+   "price": 4040000,
+   "channel": "삼성닷컴",
+   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT960XJG-KD72G",
+   "gpu_type": "내장",
+   "cpu_brand": "Intel",
+   "arm": "",
+   "cpu_score": 33486,
+   "gpu_score": 9021,
+   "gpu_est": false,
+   "first_seen": "",
+   "scores": {
+    "기본": [
+     163.8,
+     85,
+     57.4
+    ],
+    "사무·학업": [
+     153.5,
+     90,
+     57.5
+    ],
+    "게임": [
+     171.4,
+     84,
+     48.1
+    ],
+    "영상 편집": [
+     164.2,
+     86,
+     56.1
     ]
    },
    "why": ""
@@ -4362,22 +4570,22 @@
    "scores": {
     "기본": [
      76.5,
-     82,
+     86,
      57.3
     ],
     "사무·학업": [
      86.3,
-     31,
+     35,
      69.2
     ],
     "게임": [
      71.9,
-     106,
+     109,
      43.1
     ],
     "영상 편집": [
      77.5,
-     80,
+     83,
      56.6
     ]
    },
@@ -4414,22 +4622,22 @@
    "scores": {
     "기본": [
      124.8,
-     83,
+     87,
      57.2
     ],
     "사무·학업": [
      116.7,
-     83,
+     91,
      57.2
     ],
     "게임": [
      122.4,
-     98,
+     101,
      44.9
     ],
     "영상 편집": [
      121.1,
-     97,
+     99,
      54.1
     ]
    },
@@ -4466,75 +4674,23 @@
    "scores": {
     "기본": [
      88.9,
-     84,
+     88,
      57.0
     ],
     "사무·학업": [
      96.3,
-     45,
+     49,
      66.0
     ],
     "게임": [
      78.1,
-     118,
+     121,
      40.1
     ],
     "영상 편집": [
      86.2,
-     98,
+     100,
      53.9
-    ]
-   },
-   "why": ""
-  },
-  {
-   "id": "SS-NT740VJK-KC51Y",
-   "brand": "삼성",
-   "name": "삼성 갤럭시 북6 NT740VJK-KC51Y",
-   "cpu_raw": "Intel® Core™ 5 processor 315",
-   "cpu": "Core 5 315",
-   "gpu_raw": "Intel® Graphics",
-   "gpu": "Intel Graphics",
-   "ram": 16,
-   "ssd": 512,
-   "inch": 14.0,
-   "panel": "",
-   "hz": null,
-   "touch": "",
-   "screen": "",
-   "wh": null,
-   "kg": null,
-   "os": "윈도우 11",
-   "price": 1905000,
-   "channel": "삼성닷컴",
-   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT740VJK-KC51Y",
-   "gpu_type": "내장",
-   "cpu_brand": "Intel",
-   "arm": "",
-   "cpu_score": 14026,
-   "gpu_score": 3280,
-   "gpu_est": false,
-   "first_seen": "",
-   "scores": {
-    "기본": [
-     76.5,
-     85,
-     56.8
-    ],
-    "사무·학업": [
-     86.3,
-     33,
-     68.6
-    ],
-    "게임": [
-     71.9,
-     110,
-     42.8
-    ],
-    "영상 편집": [
-     77.5,
-     83,
-     56.2
     ]
    },
    "why": ""
@@ -4570,22 +4726,22 @@
    "scores": {
     "기본": [
      76.5,
-     86,
+     89,
      56.7
     ],
     "사무·학업": [
      86.3,
-     34,
+     38,
      68.5
     ],
     "게임": [
      71.9,
-     113,
+     115,
      42.7
     ],
     "영상 편집": [
      77.5,
-     84,
+     87,
      56.0
     ]
    },
@@ -4622,22 +4778,22 @@
    "scores": {
     "기본": [
      64.4,
-     87,
+     90,
      56.7
     ],
     "사무·학업": [
      65.2,
-     63,
+     73,
      61.3
     ],
     "게임": [
      64.6,
-     92,
+     95,
      45.5
     ],
     "영상 편집": [
      64.3,
-     88,
+     91,
      55.2
     ]
    },
@@ -4674,22 +4830,22 @@
    "scores": {
     "기본": [
      161.3,
-     88,
+     91,
      56.5
     ],
     "사무·학업": [
      148.5,
-     90,
+     98,
      55.7
     ],
     "게임": [
      170.1,
-     83,
+     85,
      47.8
     ],
     "영상 편집": [
      161.7,
-     87,
+     90,
      55.3
     ]
    },
@@ -4726,22 +4882,22 @@
    "scores": {
     "기본": [
      181.5,
-     89,
+     92,
      56.4
     ],
     "사무·학업": [
      152.9,
-     114,
+     121,
      50.8
     ],
     "게임": [
      226.9,
-     55,
+     58,
      56.4
     ],
     "영상 편집": [
      193.8,
-     71,
+     75,
      58.7
     ]
    },
@@ -4778,12 +4934,12 @@
    "scores": {
     "기본": [
      238.3,
-     90,
+     93,
      56.3
     ],
     "사무·학업": [
      172.5,
-     143,
+     150,
      43.6
     ],
     "게임": [
@@ -4793,7 +4949,7 @@
     ],
     "영상 편집": [
      263.7,
-     64,
+     69,
      60.7
     ]
    },
@@ -4831,22 +4987,22 @@
    "scores": {
     "기본": [
      78.4,
-     91,
+     94,
      56.1
     ],
     "사무·학업": [
      87.9,
-     37,
+     42,
      67.3
     ],
     "게임": [
      72.9,
-     115,
+     117,
      41.8
     ],
     "영상 편집": [
      78.9,
-     90,
+     93,
      55.0
     ]
    },
@@ -4883,75 +5039,76 @@
    "scores": {
     "기본": [
      163.8,
-     92,
+     95,
      55.4
     ],
     "사무·학업": [
      153.5,
-     91,
+     99,
      55.5
     ],
     "게임": [
      171.4,
-     88,
+     90,
      46.4
     ],
     "영상 편집": [
      164.2,
-     95,
+     98,
      54.1
     ]
    },
    "why": ""
   },
   {
-   "id": "SS-NT960XJG-KD72G",
-   "brand": "삼성",
-   "name": "삼성 갤럭시 북6 프로 NT960XJG-KD72G",
-   "cpu_raw": "Intel® Core™ Ultra X7 processor 358H",
-   "cpu": "Ultra X7 358H",
-   "gpu_raw": "Intel® Arc™ Graphics (16인치-1)",
-   "gpu": "Intel Arc B390",
-   "ram": 32,
+   "id": "HP-D59W9PA",
+   "brand": "HP",
+   "name": "HP 옴니북 X 플립 14-kb0032TU",
+   "bundle": "",
+   "cpu_raw": "인텔® 코어™ Ultra 5 325 (최대 4.5GHz, 12MB L3캐시, 8코어, 8스레드)",
+   "cpu": "Ultra 5 325",
+   "gpu_raw": "인텔® 그래픽스",
+   "gpu": "Intel Graphics",
+   "ram": 16,
    "ssd": 1024,
-   "inch": 16.0,
-   "panel": "",
-   "hz": null,
-   "touch": "",
-   "screen": "",
-   "wh": null,
-   "kg": null,
+   "inch": 14.0,
+   "panel": "OLED",
+   "hz": 60,
+   "touch": "터치",
+   "screen": "WUXGA OLED 60Hz",
+   "wh": 59.0,
+   "kg": 1.4,
    "os": "윈도우 11",
-   "price": 4190000,
-   "channel": "삼성닷컴",
-   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT960XJG-KD72G",
+   "price": 2339000,
+   "channel": "HP 공식몰",
+   "link": "https://www.hp.com/kr-ko/shop/hp-omnibook-x-flip-2-in-1-laptop-next-gen-ai-14-kb0032tu-d59w9pa.html",
    "gpu_type": "내장",
    "cpu_brand": "Intel",
    "arm": "",
-   "cpu_score": 33486,
-   "gpu_score": 9021,
+   "cpu_score": 19005,
+   "gpu_score": 3280,
    "gpu_est": false,
    "first_seen": "",
    "scores": {
     "기본": [
-     163.8,
-     93,
-     55.4
+     91.4,
+     96,
+     55.3
     ],
     "사무·학업": [
-     153.5,
-     92,
-     55.5
+     101.3,
+     51,
+     65.6
     ],
     "게임": [
-     171.4,
-     89,
-     46.4
+     79.4,
+     125,
+     38.5
     ],
     "영상 편집": [
-     164.2,
-     96,
-     54.1
+     88.7,
+     105,
+     52.4
     ]
    },
    "why": ""
@@ -4987,22 +5144,22 @@
    "scores": {
     "기본": [
      181.5,
-     94,
+     97,
      55.2
     ],
     "사무·학업": [
      152.9,
-     119,
+     127,
      49.7
     ],
     "게임": [
      226.9,
-     60,
+     61,
      55.2
     ],
     "영상 편집": [
      193.8,
-     76,
+     79,
      57.4
     ]
    },
@@ -5040,22 +5197,22 @@
    "scores": {
     "기본": [
      142.0,
-     95,
+     98,
      54.7
     ],
     "사무·학업": [
      153.3,
-     53,
+     61,
      63.1
     ],
     "게임": [
      105.9,
-     145,
+     153,
      32.7
     ],
     "영상 편집": [
      128.9,
-     118,
+     125,
      48.4
     ]
    },
@@ -5093,22 +5250,22 @@
    "scores": {
     "기본": [
      142.0,
-     96,
+     99,
      54.7
     ],
     "사무·학업": [
      153.3,
-     54,
+     62,
      63.1
     ],
     "게임": [
      105.9,
-     146,
+     154,
      32.7
     ],
     "영상 편집": [
      128.9,
-     119,
+     126,
      48.4
     ]
    },
@@ -5145,22 +5302,22 @@
    "scores": {
     "기본": [
      90.1,
-     97,
+     100,
      54.5
     ],
     "사무·학업": [
      96.2,
-     56,
+     63,
      62.3
     ],
     "게임": [
      82.0,
-     119,
+     122,
      39.7
     ],
     "영상 편집": [
      88.3,
-     104,
+     107,
      52.1
     ]
    },
@@ -5197,22 +5354,22 @@
    "scores": {
     "기본": [
      287.7,
-     98,
+     101,
      54.4
     ],
     "사무·학업": [
      218.8,
-     141,
+     148,
      44.2
     ],
     "게임": [
      350.0,
-     67,
+     69,
      53.0
     ],
     "영상 편집": [
      294.7,
-     94,
+     97,
      54.3
     ]
    },
@@ -5249,22 +5406,22 @@
    "scores": {
     "기본": [
      166.3,
-     99,
+     102,
      54.3
     ],
     "사무·학업": [
      158.5,
-     93,
+     100,
      55.3
     ],
     "게임": [
      172.6,
-     97,
+     100,
      45.1
     ],
     "영상 편집": [
      166.7,
-     100,
+     102,
      53.0
     ]
    },
@@ -5302,22 +5459,22 @@
    "scores": {
     "기본": [
      95.2,
-     100,
+     103,
      53.9
     ],
     "사무·학업": [
      110.0,
-     42,
+     46,
      66.7
     ],
     "게임": [
      81.9,
-     132,
+     136,
      37.2
     ],
     "영상 편집": [
      93.7,
-     105,
+     108,
      51.8
     ]
    },
@@ -5354,22 +5511,22 @@
    "scores": {
     "기본": [
      92.5,
-     101,
+     104,
      53.7
     ],
     "사무·학업": [
      95.4,
-     74,
+     85,
      59.2
     ],
     "게임": [
      91.7,
-     114,
+     116,
      42.6
     ],
     "영상 편집": [
      93.0,
-     102,
+     104,
      52.6
     ]
    },
@@ -5407,22 +5564,22 @@
    "scores": {
     "기본": [
      163.8,
-     102,
+     105,
      53.5
     ],
     "사무·학업": [
      153.5,
-     98,
+     106,
      53.6
     ],
     "게임": [
      171.4,
-     100,
+     103,
      44.8
     ],
     "영상 편집": [
      164.2,
-     103,
+     106,
      52.3
     ]
    },
@@ -5460,22 +5617,22 @@
    "scores": {
     "기본": [
      88.9,
-     103,
+     106,
      53.4
     ],
     "사무·학업": [
      96.3,
-     59,
+     66,
      61.8
     ],
     "게임": [
      78.1,
-     127,
+     131,
      37.6
     ],
     "영상 편집": [
      86.2,
-     111,
+     115,
      50.5
     ]
    },
@@ -5513,22 +5670,22 @@
    "scores": {
     "기본": [
      88.9,
-     104,
+     107,
      53.1
     ],
     "사무·학업": [
      96.3,
-     60,
+     70,
      61.6
     ],
     "게임": [
      78.1,
-     129,
+     133,
      37.4
     ],
     "영상 편집": [
      86.2,
-     112,
+     116,
      50.2
     ]
    },
@@ -5565,23 +5722,75 @@
    "scores": {
     "기본": [
      205.5,
-     105,
+     108,
      52.6
     ],
     "사무·학업": [
      163.5,
-     139,
+     146,
      44.8
     ],
     "게임": [
      266.0,
-     65,
+     66,
      54.6
     ],
     "영상 편집": [
      220.6,
-     89,
+     92,
      55.1
+    ]
+   },
+   "why": ""
+  },
+  {
+   "id": "SS-NT760VJG-KC72G",
+   "brand": "삼성",
+   "name": "삼성 갤럭시 북6 NT760VJG-KC72G",
+   "cpu_raw": "Intel® Core™ Ultra 7 processor 355",
+   "cpu": "Ultra 7 355",
+   "gpu_raw": "Intel® Graphics",
+   "gpu": "Intel Graphics",
+   "ram": 32,
+   "ssd": 512,
+   "inch": 16.0,
+   "panel": "",
+   "hz": null,
+   "touch": "",
+   "screen": "",
+   "wh": null,
+   "kg": null,
+   "os": "윈도우 11",
+   "price": 2690000,
+   "channel": "삼성닷컴",
+   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT760VJG-KC72G",
+   "gpu_type": "내장",
+   "cpu_brand": "Intel",
+   "arm": "",
+   "cpu_score": 20317,
+   "gpu_score": 3280,
+   "gpu_est": false,
+   "first_seen": "2027-01-01",
+   "scores": {
+    "기본": [
+     99.7,
+     109,
+     52.5
+    ],
+    "사무·학업": [
+     116.4,
+     53,
+     65.6
+    ],
+    "게임": [
+     84.8,
+     140,
+     35.7
+    ],
+    "영상 편집": [
+     98.5,
+     114,
+     50.6
     ]
    },
    "why": ""
@@ -5618,22 +5827,22 @@
    "scores": {
     "기본": [
      90.1,
-     106,
+     110,
      52.3
     ],
     "사무·학업": [
      96.2,
-     69,
+     80,
      59.8
     ],
     "게임": [
      82.0,
-     125,
+     129,
      38.1
     ],
     "영상 편집": [
      88.3,
-     114,
+     118,
      50.0
     ]
    },
@@ -5670,22 +5879,22 @@
    "scores": {
     "기본": [
      90.1,
-     107,
+     111,
      52.3
     ],
     "사무·학업": [
      96.2,
-     70,
+     81,
      59.7
     ],
     "게임": [
      82.0,
-     126,
+     130,
      38.1
     ],
     "영상 편집": [
      88.3,
-     116,
+     120,
      49.9
     ]
    },
@@ -5722,22 +5931,22 @@
    "scores": {
     "기본": [
      60.2,
-     108,
+     112,
      52.0
     ],
     "사무·학업": [
      58.3,
-     97,
+     105,
      53.8
     ],
     "게임": [
      62.5,
-     105,
+     108,
      43.2
     ],
     "영상 편집": [
      60.5,
-     108,
+     111,
      50.9
     ]
    },
@@ -5774,22 +5983,22 @@
    "scores": {
     "기본": [
      242.1,
-     109,
+     113,
      51.2
     ],
     "사무·학업": [
      181.3,
-     149,
+     156,
      41.0
     ],
     "게임": [
      339.5,
-     50,
+     52,
      57.5
     ],
     "영상 편집": [
      268.7,
-     86,
+     89,
      55.4
     ]
    },
@@ -5827,23 +6036,75 @@
    "scores": {
     "기본": [
      156.9,
-     110,
+     114,
      51.1
     ],
     "사무·학업": [
      121.7,
-     146,
+     153,
      42.4
     ],
     "게임": [
      213.3,
-     59,
+     60,
      55.7
     ],
     "영상 편집": [
      171.8,
-     92,
+     95,
      54.6
+    ]
+   },
+   "why": ""
+  },
+  {
+   "id": "SS-NT760VJG-KC52G",
+   "brand": "삼성",
+   "name": "삼성 갤럭시 북6 NT760VJG-KC52G",
+   "cpu_raw": "Intel® Core™ Ultra 5 processor 325",
+   "cpu": "Ultra 5 325",
+   "gpu_raw": "Intel® Graphics",
+   "gpu": "Intel Graphics",
+   "ram": 32,
+   "ssd": 512,
+   "inch": 16.0,
+   "panel": "",
+   "hz": null,
+   "touch": "",
+   "screen": "",
+   "wh": null,
+   "kg": null,
+   "os": "윈도우 11",
+   "price": 2690000,
+   "channel": "삼성닷컴",
+   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT760VJG-KC52G",
+   "gpu_type": "내장",
+   "cpu_brand": "Intel",
+   "arm": "",
+   "cpu_score": 19005,
+   "gpu_score": 3280,
+   "gpu_est": false,
+   "first_seen": "2027-01-01",
+   "scores": {
+    "기본": [
+     96.4,
+     115,
+     50.8
+    ],
+    "사무·학업": [
+     113.8,
+     56,
+     64.1
+    ],
+    "게임": [
+     83.1,
+     141,
+     35.0
+    ],
+    "영상 편집": [
+     96.2,
+     121,
+     49.4
     ]
    },
    "why": ""
@@ -5880,23 +6141,127 @@
    "scores": {
     "기본": [
      134.2,
-     111,
+     116,
      50.7
     ],
     "사무·학업": [
      141.3,
-     84,
+     92,
      57.1
     ],
     "게임": [
      101.4,
-     153,
+     162,
      30.7
     ],
     "영상 편집": [
      121.0,
-     134,
+     143,
      44.6
+    ]
+   },
+   "why": ""
+  },
+  {
+   "id": "SS-NT760XJG-KC72G",
+   "brand": "삼성",
+   "name": "삼성 갤럭시 북6 NT760XJG-KC72G",
+   "cpu_raw": "Intel® Core™ Ultra 7 processor 355",
+   "cpu": "Ultra 7 355",
+   "gpu_raw": "Intel® Graphics",
+   "gpu": "Intel Graphics",
+   "ram": 32,
+   "ssd": 512,
+   "inch": 16.0,
+   "panel": "",
+   "hz": null,
+   "touch": "",
+   "screen": "",
+   "wh": null,
+   "kg": null,
+   "os": "윈도우 11",
+   "price": 2790000,
+   "channel": "삼성닷컴",
+   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT760XJG-KC72G",
+   "gpu_type": "내장",
+   "cpu_brand": "Intel",
+   "arm": "",
+   "cpu_score": 20317,
+   "gpu_score": 3280,
+   "gpu_est": false,
+   "first_seen": "2027-01-01",
+   "scores": {
+    "기본": [
+     99.7,
+     117,
+     50.6
+    ],
+    "사무·학업": [
+     116.4,
+     60,
+     63.2
+    ],
+    "게임": [
+     84.8,
+     143,
+     34.5
+    ],
+    "영상 편집": [
+     98.5,
+     122,
+     48.8
+    ]
+   },
+   "why": ""
+  },
+  {
+   "id": "SS-NT960XJG-KD72R",
+   "brand": "삼성",
+   "name": "삼성 갤럭시 북6 프로 NT960XJG-KD72R",
+   "cpu_raw": "Intel® Core™ Ultra X7 processor 358H",
+   "cpu": "Ultra X7 358H",
+   "gpu_raw": "Intel® Arc™ Graphics (16인치-1)",
+   "gpu": "Intel Arc B390",
+   "ram": 32,
+   "ssd": 2048,
+   "inch": 16.0,
+   "panel": "",
+   "hz": null,
+   "touch": "",
+   "screen": "",
+   "wh": null,
+   "kg": null,
+   "os": "윈도우 11",
+   "price": 4740000,
+   "channel": "삼성닷컴",
+   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT960XJG-KD72R",
+   "gpu_type": "내장",
+   "cpu_brand": "Intel",
+   "arm": "",
+   "cpu_score": 33486,
+   "gpu_score": 9021,
+   "gpu_est": false,
+   "first_seen": "2027-01-01",
+   "scores": {
+    "기본": [
+     166.3,
+     118,
+     49.7
+    ],
+    "사무·학업": [
+     158.5,
+     123,
+     50.6
+    ],
+    "게임": [
+     172.6,
+     119,
+     41.3
+    ],
+    "영상 편집": [
+     166.7,
+     123,
+     48.6
     ]
    },
    "why": ""
@@ -5932,22 +6297,22 @@
    "scores": {
     "기본": [
      145.0,
-     112,
+     119,
      49.6
     ],
     "사무·학업": [
      145.6,
-     100,
+     108,
      53.3
     ],
     "게임": [
      139.2,
-     124,
+     128,
      38.1
     ],
     "영상 편집": [
      142.7,
-     121,
+     129,
      47.6
     ]
    },
@@ -5984,12 +6349,12 @@
    "scores": {
     "기본": [
      261.4,
-     113,
+     120,
      49.4
     ],
     "사무·학업": [
      185.1,
-     159,
+     166,
      37.4
     ],
     "게임": [
@@ -5999,7 +6364,7 @@
     ],
     "영상 편집": [
      295.7,
-     93,
+     96,
      54.5
     ]
    },
@@ -6037,22 +6402,22 @@
    "scores": {
     "기본": [
      92.2,
-     114,
+     121,
      49.3
     ],
     "사무·학업": [
      98.9,
-     87,
+     95,
      56.6
     ],
     "게임": [
      79.8,
-     137,
+     144,
      34.2
     ],
     "영상 편집": [
      88.5,
-     126,
+     134,
      46.1
     ]
    },
@@ -6089,22 +6454,22 @@
    "scores": {
     "기본": [
      124.8,
-     115,
+     122,
      49.2
     ],
     "사무·학업": [
      116.7,
-     120,
+     128,
      49.3
     ],
     "게임": [
      122.4,
-     121,
+     124,
      38.7
     ],
     "영상 편집": [
      121.1,
-     123,
+     131,
      46.6
     ]
    },
@@ -6142,22 +6507,22 @@
    "scores": {
     "기본": [
      94.7,
-     116,
+     123,
      49.1
     ],
     "사무·학업": [
      103.9,
-     81,
+     89,
      57.7
     ],
     "게임": [
      81.0,
-     141,
+     149,
      33.7
     ],
     "영상 편집": [
      91.0,
-     127,
+     135,
      46.0
     ]
    },
@@ -6194,22 +6559,22 @@
    "scores": {
     "기본": [
      181.5,
-     117,
+     124,
      49.1
     ],
     "사무·학업": [
      152.9,
-     142,
+     149,
      44.2
     ],
     "게임": [
      226.9,
-     77,
+     79,
      49.1
     ],
     "영상 편집": [
      193.8,
-     106,
+     109,
      51.1
     ]
    },
@@ -6247,23 +6612,75 @@
    "scores": {
     "기본": [
      138.0,
-     118,
+     125,
      49.0
     ],
     "사무·학업": [
      150.0,
-     85,
+     93,
      57.0
     ],
     "게임": [
      103.9,
-     157,
+     165,
      29.5
     ],
     "영상 편집": [
      126.0,
-     143,
+     151,
      43.6
+    ]
+   },
+   "why": ""
+  },
+  {
+   "id": "SS-NT760XJG-KC52G",
+   "brand": "삼성",
+   "name": "삼성 갤럭시 북6 NT760XJG-KC52G",
+   "cpu_raw": "Intel® Core™ Ultra 5 processor 325",
+   "cpu": "Ultra 5 325",
+   "gpu_raw": "Intel® Graphics",
+   "gpu": "Intel Graphics",
+   "ram": 32,
+   "ssd": 512,
+   "inch": 16.0,
+   "panel": "",
+   "hz": null,
+   "touch": "",
+   "screen": "",
+   "wh": null,
+   "kg": null,
+   "os": "윈도우 11",
+   "price": 2790000,
+   "channel": "삼성닷컴",
+   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT760XJG-KC52G",
+   "gpu_type": "내장",
+   "cpu_brand": "Intel",
+   "arm": "",
+   "cpu_score": 19005,
+   "gpu_score": 3280,
+   "gpu_est": false,
+   "first_seen": "2027-01-01",
+   "scores": {
+    "기본": [
+     96.4,
+     126,
+     48.9
+    ],
+    "사무·학업": [
+     113.8,
+     69,
+     61.8
+    ],
+    "게임": [
+     83.1,
+     148,
+     33.8
+    ],
+    "영상 편집": [
+     96.2,
+     128,
+     47.6
     ]
    },
    "why": ""
@@ -6299,22 +6716,22 @@
    "scores": {
     "기본": [
      327.9,
-     119,
+     127,
      48.9
     ],
     "사무·학업": [
      235.2,
-     156,
+     163,
      37.5
     ],
     "게임": [
      438.6,
-     70,
+     73,
      52.4
     ],
     "영상 편집": [
      350.2,
-     109,
+     112,
      50.9
     ]
    },
@@ -6352,22 +6769,22 @@
    "scores": {
     "기본": [
      138.0,
-     120,
+     128,
      48.8
     ],
     "사무·학업": [
      150.0,
-     86,
+     94,
      56.8
     ],
     "게임": [
      103.9,
-     158,
+     166,
      29.5
     ],
     "영상 편집": [
      126.0,
-     146,
+     154,
      43.5
     ]
    },
@@ -6405,22 +6822,22 @@
    "scores": {
     "기본": [
      163.8,
-     121,
+     129,
      48.8
     ],
     "사무·학업": [
      153.5,
-     125,
+     132,
      49.0
     ],
     "게임": [
      171.4,
-     117,
+     120,
      40.9
     ],
     "영상 편집": [
      164.2,
-     120,
+     127,
      47.8
     ]
    },
@@ -6457,22 +6874,22 @@
    "scores": {
     "기본": [
      145.0,
-     122,
+     130,
      48.4
     ],
     "사무·학업": [
      145.6,
-     108,
+     115,
      52.0
     ],
     "게임": [
      139.2,
-     131,
+     135,
      37.2
     ],
     "영상 편집": [
      142.7,
-     124,
+     132,
      46.5
     ]
    },
@@ -6509,22 +6926,22 @@
    "scores": {
     "기본": [
      181.5,
-     123,
+     131,
      48.1
     ],
     "사무·학업": [
      152.9,
-     144,
+     151,
      43.4
     ],
     "게임": [
      226.9,
-     81,
+     82,
      48.2
     ],
     "영상 편집": [
      193.8,
-     113,
+     117,
      50.1
     ]
    },
@@ -6561,22 +6978,22 @@
    "scores": {
     "기본": [
      261.4,
-     124,
+     132,
      48.1
     ],
     "사무·학업": [
      185.1,
-     161,
+     168,
      36.4
     ],
     "게임": [
      385.9,
-     53,
+     56,
      56.9
     ],
     "영상 편집": [
      295.7,
-     101,
+     103,
      53.0
     ]
    },
@@ -6613,23 +7030,75 @@
    "scores": {
     "기본": [
      70.7,
-     125,
+     133,
      47.9
     ],
     "사무·학업": [
      81.8,
-     73,
+     84,
      59.2
     ],
     "게임": [
      69.0,
-     128,
+     132,
      37.5
     ],
     "영상 편집": [
      73.5,
-     117,
+     124,
      48.6
+    ]
+   },
+   "why": ""
+  },
+  {
+   "id": "SS-NT760VJG-KD72G",
+   "brand": "삼성",
+   "name": "삼성 갤럭시 북6 NT760VJG-KD72G",
+   "cpu_raw": "Intel® Core™ Ultra 7 processor 355",
+   "cpu": "Ultra 7 355",
+   "gpu_raw": "Intel® Graphics (NT760VJG-KD72G)",
+   "gpu": "Intel Graphics",
+   "ram": 32,
+   "ssd": 1024,
+   "inch": 16.0,
+   "panel": "",
+   "hz": null,
+   "touch": "",
+   "screen": "",
+   "wh": null,
+   "kg": null,
+   "os": "윈도우 11",
+   "price": 3040000,
+   "channel": "삼성닷컴",
+   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT760VJG-KD72G",
+   "gpu_type": "내장",
+   "cpu_brand": "Intel",
+   "arm": "",
+   "cpu_score": 20317,
+   "gpu_score": 3280,
+   "gpu_est": false,
+   "first_seen": "",
+   "scores": {
+    "기본": [
+     102.2,
+     134,
+     47.6
+    ],
+    "사무·학업": [
+     121.4,
+     78,
+     60.5
+    ],
+    "게임": [
+     86.0,
+     156,
+     32.1
+    ],
+    "영상 편집": [
+     101.0,
+     137,
+     45.9
     ]
    },
    "why": ""
@@ -6666,22 +7135,22 @@
    "scores": {
     "기본": [
      69.4,
-     126,
+     135,
      47.4
     ],
     "사무·학업": [
      65.5,
-     130,
+     137,
      47.9
     ],
     "게임": [
      67.1,
-     134,
+     138,
      36.7
     ],
     "영상 편집": [
      66.9,
-     135,
+     144,
      44.6
     ]
    },
@@ -6718,22 +7187,22 @@
    "scores": {
     "기본": [
      242.1,
-     127,
+     136,
      47.0
     ],
     "사무·학업": [
      181.3,
-     155,
+     162,
      37.6
     ],
     "게임": [
      339.5,
-     68,
+     70,
      52.8
     ],
     "영상 편집": [
      268.7,
-     110,
+     113,
      50.8
     ]
    },
@@ -6770,22 +7239,22 @@
    "scores": {
     "기본": [
      67.7,
-     128,
+     137,
      46.8
     ],
     "사무·학업": [
      75.8,
-     89,
+     97,
      56.0
     ],
     "게임": [
      67.5,
-     130,
+     134,
      37.4
     ],
     "영상 편집": [
      70.5,
-     122,
+     130,
      47.5
     ]
    },
@@ -6822,22 +7291,22 @@
    "scores": {
     "기본": [
      90.1,
-     129,
+     138,
      46.6
     ],
     "사무·학업": [
      96.2,
-     101,
+     109,
      53.2
     ],
     "게임": [
      82.0,
-     138,
+     145,
      33.9
     ],
     "영상 편집": [
      88.3,
-     136,
+     145,
      44.5
     ]
    },
@@ -6874,22 +7343,22 @@
    "scores": {
     "기본": [
      90.1,
-     130,
+     139,
      46.6
     ],
     "사무·학업": [
      96.2,
-     102,
+     110,
      53.2
     ],
     "게임": [
      82.0,
-     139,
+     146,
      33.9
     ],
     "영상 편집": [
      88.3,
-     137,
+     146,
      44.5
     ]
    },
@@ -6926,22 +7395,22 @@
    "scores": {
     "기본": [
      261.4,
-     131,
+     140,
      46.3
     ],
     "사무·학업": [
      185.1,
-     163,
+     170,
      35.1
     ],
     "게임": [
      385.9,
-     63,
+     64,
      54.7
     ],
     "영상 편집": [
      295.7,
-     107,
+     110,
      51.0
     ]
    },
@@ -6978,22 +7447,22 @@
    "scores": {
     "기본": [
      87.1,
-     132,
+     141,
      45.9
     ],
     "사무·학업": [
      90.2,
-     113,
+     120,
      50.8
     ],
     "게임": [
      80.5,
-     140,
+     147,
      33.9
     ],
     "영상 편집": [
      85.3,
-     141,
+     150,
      43.8
     ]
    },
@@ -7031,22 +7500,22 @@
    "scores": {
     "기본": [
      86.9,
-     133,
+     142,
      45.6
     ],
     "사무·학업": [
      106.2,
-     71,
+     82,
      59.6
     ],
     "게임": [
      78.4,
-     142,
+     150,
      32.9
     ],
     "영상 편집": [
      89.6,
-     129,
+     138,
      45.8
     ]
    },
@@ -7084,75 +7553,23 @@
    "scores": {
     "기본": [
      175.3,
-     134,
+     143,
      45.4
     ],
     "사무·학업": [
      168.4,
-     133,
+     140,
      46.7
     ],
     "게임": [
      177.7,
-     133,
+     137,
      36.9
     ],
     "영상 편집": [
      174.7,
-     138,
+     147,
      44.1
-    ]
-   },
-   "why": ""
-  },
-  {
-   "id": "SS-NT760VJG-KD72G",
-   "brand": "삼성",
-   "name": "삼성 갤럭시 북6 NT760VJG-KD72G",
-   "cpu_raw": "Intel® Core™ Ultra 7 processor 355",
-   "cpu": "Ultra 7 355",
-   "gpu_raw": "Intel® Graphics (NT760VJG-KD72G)",
-   "gpu": "Intel Graphics",
-   "ram": 32,
-   "ssd": 1024,
-   "inch": 16.0,
-   "panel": "",
-   "hz": null,
-   "touch": "",
-   "screen": "",
-   "wh": null,
-   "kg": null,
-   "os": "윈도우 11",
-   "price": 3190000,
-   "channel": "삼성닷컴",
-   "link": "https://www.samsung.com/sec/galaxybook/galaxy-book6-series/buy/?modelCode=NT760VJG-KD72G",
-   "gpu_type": "내장",
-   "cpu_brand": "Intel",
-   "arm": "",
-   "cpu_score": 20317,
-   "gpu_score": 3280,
-   "gpu_est": false,
-   "first_seen": "",
-   "scores": {
-    "기본": [
-     102.2,
-     135,
-     45.4
-    ],
-    "사무·학업": [
-     121.4,
-     82,
-     57.7
-    ],
-    "게임": [
-     86.0,
-     154,
-     30.6
-    ],
-    "영상 편집": [
-     101.0,
-     142,
-     43.7
     ]
    },
    "why": ""
@@ -7189,22 +7606,22 @@
    "scores": {
     "기본": [
      238.0,
-     136,
+     144,
      45.3
     ],
     "사무·학업": [
      189.5,
-     152,
+     159,
      38.6
     ],
     "게임": [
      282.2,
-     108,
+     111,
      43.0
     ],
     "영상 편집": [
      243.4,
-     131,
+     140,
      45.2
     ]
    },
@@ -7241,22 +7658,22 @@
    "scores": {
     "기본": [
      88.9,
-     137,
+     145,
      45.1
     ],
     "사무·학업": [
      96.3,
-     107,
+     114,
      52.3
     ],
     "게임": [
      78.1,
-     149,
+     158,
      31.8
     ],
     "영상 편집": [
      86.2,
-     148,
+     156,
      42.7
     ]
    },
@@ -7294,22 +7711,22 @@
    "scores": {
     "기본": [
      270.4,
-     138,
+     146,
      45.1
     ],
     "사무·학업": [
      213.6,
-     154,
+     161,
      38.1
     ],
     "게임": [
      323.2,
-     107,
+     110,
      43.1
     ],
     "영상 편집": [
      277.3,
-     133,
+     142,
      45.1
     ]
    },
@@ -7346,22 +7763,22 @@
    "scores": {
     "기본": [
      270.4,
-     139,
+     147,
      45.0
     ],
     "사무·학업": [
      183.4,
-     166,
+     173,
      32.7
     ],
     "게임": [
      409.2,
-     64,
+     65,
      54.6
     ],
     "영상 편집": [
      307.6,
-     115,
+     119,
      50.0
     ]
    },
@@ -7398,22 +7815,22 @@
    "scores": {
     "기본": [
      70.7,
-     140,
+     148,
      44.7
     ],
     "사무·학업": [
      81.8,
-     94,
+     101,
      55.3
     ],
     "게임": [
      69.0,
-     136,
+     142,
      35.0
     ],
     "영상 편집": [
      73.5,
-     130,
+     139,
      45.3
     ]
    },
@@ -7451,22 +7868,22 @@
    "scores": {
     "기본": [
      86.0,
-     141,
+     149,
      44.6
     ],
     "사무·학업": [
      95.0,
-     106,
+     113,
      52.7
     ],
     "게임": [
      73.3,
-     155,
+     163,
      30.5
     ],
     "영상 편집": [
      82.9,
-     151,
+     159,
      41.9
     ]
    },
@@ -7503,22 +7920,22 @@
    "scores": {
     "기본": [
      88.9,
-     142,
+     150,
      44.3
     ],
     "사무·학업": [
      96.3,
-     110,
+     117,
      51.4
     ],
     "게임": [
      78.1,
-     150,
+     159,
      31.2
     ],
     "영상 편집": [
      86.2,
-     152,
+     160,
      41.9
     ]
    },
@@ -7555,22 +7972,22 @@
    "scores": {
     "기본": [
      87.1,
-     143,
+     151,
      44.2
     ],
     "사무·학업": [
      90.2,
-     124,
+     131,
      49.0
     ],
     "게임": [
      80.5,
-     144,
+     152,
      32.7
     ],
     "영상 편집": [
      85.3,
-     149,
+     157,
      42.2
     ]
    },
@@ -7607,22 +8024,22 @@
    "scores": {
     "기본": [
      90.1,
-     144,
+     152,
      44.2
     ],
     "사무·학업": [
      96.2,
-     117,
+     125,
      50.4
     ],
     "게임": [
      82.0,
-     147,
+     155,
      32.2
     ],
     "영상 편집": [
      88.3,
-     150,
+     158,
      42.2
     ]
    },
@@ -7660,22 +8077,22 @@
    "scores": {
     "기본": [
      292.1,
-     145,
+     153,
      43.3
     ],
     "사무·학업": [
      215.5,
-     165,
+     172,
      34.2
     ],
     "게임": [
      363.9,
-     104,
+     107,
      43.3
     ],
     "영상 편집": [
      301.3,
-     145,
+     153,
      43.6
     ]
    },
@@ -7712,22 +8129,22 @@
    "scores": {
     "기본": [
      115.3,
-     146,
+     154,
      43.3
     ],
     "사무·학업": [
      112.6,
-     135,
+     142,
      45.2
     ],
     "게임": [
      106.5,
-     148,
+     157,
      32.1
     ],
     "영상 편집": [
      110.3,
-     154,
+     162,
      40.4
     ]
    },
@@ -7765,22 +8182,22 @@
    "scores": {
     "기본": [
      202.4,
-     147,
+     155,
      43.1
     ],
     "사무·학업": [
      162.1,
-     160,
+     167,
      36.9
     ],
     "게임": [
      261.0,
-     101,
+     104,
      44.5
     ],
     "영상 편집": [
      217.2,
-     132,
+     141,
      45.1
     ]
    },
@@ -7818,22 +8235,22 @@
    "scores": {
     "기본": [
      225.0,
-     148,
+     156,
      43.1
     ],
     "사무·학업": [
      186.3,
-     153,
+     160,
      38.1
     ],
     "게임": [
      271.9,
-     116,
+     118,
      41.7
     ],
     "영상 편집": [
      235.0,
-     140,
+     149,
      43.8
     ]
    },
@@ -7871,22 +8288,22 @@
    "scores": {
     "기본": [
      86.0,
-     149,
+     157,
      42.9
     ],
     "사무·학업": [
      95.0,
-     115,
+     122,
      50.8
     ],
     "게임": [
      73.3,
-     159,
+     167,
      29.3
     ],
     "영상 편집": [
      82.9,
-     155,
+     163,
      40.4
     ]
    },
@@ -7923,22 +8340,22 @@
    "scores": {
     "기본": [
      242.1,
-     150,
+     158,
      42.9
     ],
     "사무·학업": [
      181.3,
-     164,
+     171,
      34.3
     ],
     "게임": [
      339.5,
-     82,
+     83,
      48.1
     ],
     "영상 편집": [
      268.7,
-     125,
+     133,
      46.4
     ]
    },
@@ -7975,22 +8392,22 @@
    "scores": {
     "기본": [
      90.1,
-     151,
+     159,
      42.7
     ],
     "사무·학업": [
      96.2,
-     126,
+     133,
      48.8
     ],
     "게임": [
      82.0,
-     152,
+     161,
      31.1
     ],
     "영상 편집": [
      88.3,
-     153,
+     161,
      40.8
     ]
    },
@@ -8027,22 +8444,22 @@
    "scores": {
     "기본": [
      227.9,
-     152,
+     160,
      41.4
     ],
     "사무·학업": [
      182.9,
-     162,
+     169,
      35.6
     ],
     "게임": [
      300.7,
-     102,
+     105,
      43.8
     ],
     "영상 편집": [
      247.9,
-     139,
+     148,
      43.9
     ]
    },
@@ -8079,22 +8496,22 @@
    "scores": {
     "기본": [
      271.6,
-     153,
+     161,
      41.4
     ],
     "사무·학업": [
      187.2,
-     169,
+     176,
      30.5
     ],
     "게임": [
      410.4,
-     74,
+     76,
      50.1
     ],
     "영상 편집": [
      310.1,
-     128,
+     136,
      46.0
     ]
    },
@@ -8132,22 +8549,22 @@
    "scores": {
     "기본": [
      230.4,
-     154,
+     162,
      40.8
     ],
     "사무·학업": [
      171.0,
-     168,
+     175,
      32.4
     ],
     "게임": [
      318.2,
-     96,
+     99,
      45.1
     ],
     "영상 편집": [
      252.7,
-     144,
+     152,
      43.6
     ]
    },
@@ -8184,22 +8601,22 @@
    "scores": {
     "기본": [
      87.1,
-     155,
+     163,
      40.6
     ],
     "사무·학업": [
      90.2,
-     138,
+     145,
      45.0
     ],
     "게임": [
      80.5,
-     156,
+     164,
      30.0
     ],
     "영상 편집": [
      85.3,
-     158,
+     166,
      38.7
     ]
    },
@@ -8237,22 +8654,22 @@
    "scores": {
     "기본": [
      102.2,
-     156,
+     164,
      40.3
     ],
     "사무·학업": [
      121.4,
-     112,
+     119,
      51.2
     ],
     "게임": [
      86.0,
-     165,
+     173,
      27.2
     ],
     "영상 편집": [
      101.0,
-     157,
+     165,
      38.9
     ]
    },
@@ -8289,22 +8706,22 @@
    "scores": {
     "기본": [
      90.1,
-     157,
+     165,
      39.4
     ],
     "사무·학업": [
      96.2,
-     137,
+     144,
      45.0
     ],
     "게임": [
      82.0,
-     160,
+     168,
      28.7
     ],
     "영상 편집": [
      88.3,
-     160,
+     168,
      37.6
     ]
    },
@@ -8342,22 +8759,22 @@
    "scores": {
     "기본": [
      89.4,
-     158,
+     166,
      39.0
     ],
     "사무·학업": [
      95.7,
-     140,
+     147,
      44.7
     ],
     "게임": [
      81.6,
-     163,
+     171,
      28.5
     ],
     "영상 편집": [
      87.8,
-     161,
+     169,
      37.3
     ]
    },
@@ -8395,22 +8812,22 @@
    "scores": {
     "기본": [
      80.5,
-     159,
+     167,
      39.0
     ],
     "사무·학업": [
      92.5,
-     129,
+     136,
      47.9
     ],
     "게임": [
      73.9,
-     161,
+     169,
      28.7
     ],
     "영상 편집": [
      81.1,
-     159,
+     167,
      38.3
     ]
    },
@@ -8447,76 +8864,23 @@
    "scores": {
     "기본": [
      87.1,
-     160,
+     168,
      38.7
     ],
     "사무·학업": [
      90.2,
-     145,
+     152,
      42.8
     ],
     "게임": [
      80.5,
-     162,
+     170,
      28.6
     ],
     "영상 편집": [
      85.3,
-     164,
+     171,
      36.9
-    ]
-   },
-   "why": ""
-  },
-  {
-   "id": "HP-DK6X6AT",
-   "brand": "HP",
-   "name": "HP 엘리트북 8 G2i 16 차세대 AI",
-   "bundle": "",
-   "cpu_raw": "인텔® 코어™ Ultra 7 355 (최대 4.7GHz, 12MB L3캐시, 8코어, 8스레드)",
-   "cpu": "Ultra 7 355",
-   "gpu_raw": "인텔® 그래픽스",
-   "gpu": "Intel Graphics",
-   "ram": 32,
-   "ssd": 1024,
-   "inch": 16.0,
-   "panel": "LCD",
-   "hz": 120,
-   "touch": "",
-   "screen": "2.5K IPS 120Hz",
-   "wh": 77.0,
-   "kg": 1.69,
-   "os": "윈도우 11",
-   "price": 3749000,
-   "channel": "HP 공식몰",
-   "link": "https://www.hp.com/kr-ko/shop/hp-elitebook-8-g2i-16-inch-notebook-next-gen-ai-pc-dk6x6at.html",
-   "gpu_type": "내장",
-   "cpu_brand": "Intel",
-   "arm": "",
-   "cpu_score": 20317,
-   "gpu_score": 3280,
-   "gpu_est": false,
-   "first_seen": "",
-   "scores": {
-    "기본": [
-     102.2,
-     161,
-     38.6
-    ],
-    "사무·학업": [
-     121.4,
-     122,
-     49.1
-    ],
-    "게임": [
-     86.0,
-     168,
-     26.0
-    ],
-    "영상 편집": [
-     101.0,
-     162,
-     37.2
     ]
    },
    "why": ""
@@ -8553,22 +8917,22 @@
    "scores": {
     "기본": [
      204.7,
-     162,
+     169,
      38.6
     ],
     "사무·학업": [
      161.3,
-     167,
+     174,
      32.5
     ],
     "게임": [
      261.1,
-     120,
+     123,
      39.4
     ],
     "영상 편집": [
      217.7,
-     156,
+     164,
      40.0
     ]
    },
@@ -8605,22 +8969,22 @@
    "scores": {
     "기본": [
      271.6,
-     163,
+     170,
      38.5
     ],
     "사무·학업": [
      187.2,
-     172,
+     179,
      28.4
     ],
     "게임": [
      410.4,
-     87,
+     89,
      46.6
     ],
     "영상 편집": [
      310.1,
-     147,
+     155,
      42.8
     ]
    },
@@ -8658,22 +9022,22 @@
    "scores": {
     "기본": [
      78.4,
-     164,
+     171,
      37.7
     ],
     "사무·학업": [
      87.9,
-     136,
+     143,
      45.2
     ],
     "게임": [
      72.9,
-     164,
+     172,
      28.1
     ],
     "영상 편집": [
      78.9,
-     163,
+     170,
      37.0
     ]
    },
@@ -8710,22 +9074,22 @@
    "scores": {
     "기본": [
      89.2,
-     165,
+     172,
      37.5
     ],
     "사무·학업": [
      92.9,
-     148,
+     155,
      41.8
     ],
     "게임": [
      78.3,
-     167,
+     175,
      26.3
     ],
     "영상 편집": [
      85.5,
-     166,
+     173,
      35.0
     ]
    },
@@ -8755,6 +9119,7 @@
    "gpu_type": "내장",
    "cpu_brand": "AMD",
    "arm": "",
+   "kept_since": "2026-12-31T15:40+09:00",
    "cpu_score": 18533,
    "gpu_score": 3622,
    "gpu_est": false,
@@ -8762,22 +9127,22 @@
    "scores": {
     "기본": [
      89.4,
-     166,
+     173,
      37.0
     ],
     "사무·학업": [
      95.7,
-     147,
+     154,
      42.3
     ],
     "게임": [
      81.6,
-     166,
+     174,
      27.0
     ],
     "영상 편집": [
      87.8,
-     165,
+     172,
      35.4
     ]
    },
@@ -8815,22 +9180,22 @@
    "scores": {
     "기본": [
      89.4,
-     167,
+     174,
      35.6
     ],
     "사무·학업": [
      95.7,
-     151,
+     158,
      40.7
     ],
     "게임": [
      81.6,
-     169,
+     176,
      26.0
     ],
     "영상 편집": [
      87.8,
-     168,
+     175,
      34.1
     ]
    },
@@ -8868,22 +9233,22 @@
    "scores": {
     "기본": [
      274.1,
-     168,
+     175,
      34.4
     ],
     "사무·학업": [
      222.3,
-     170,
+     177,
      29.8
     ],
     "게임": [
      325.7,
-     143,
+     151,
      32.7
     ],
     "영상 편집": [
      282.3,
-     167,
+     174,
      34.5
     ]
    },
@@ -8913,6 +9278,7 @@
    "gpu_type": "내장",
    "cpu_brand": "Intel",
    "arm": "",
+   "kept_since": "2026-12-31T15:40+09:00",
    "cpu_score": 15382,
    "gpu_score": 3280,
    "gpu_est": false,
@@ -8920,22 +9286,22 @@
    "scores": {
     "기본": [
      79.9,
-     169,
+     176,
      34.3
     ],
     "사무·학업": [
      89.0,
-     150,
+     157,
      40.9
     ],
     "게임": [
      73.6,
-     170,
+     177,
      25.3
     ],
     "영상 편집": [
      79.9,
-     169,
+     176,
      33.4
     ]
    },
@@ -8965,6 +9331,7 @@
    "gpu_type": "내장",
    "cpu_brand": "AMD",
    "arm": "",
+   "kept_since": "2026-12-31T15:40+09:00",
    "cpu_score": 18533,
    "gpu_score": 3622,
    "gpu_est": false,
@@ -8972,22 +9339,22 @@
    "scores": {
     "기본": [
      89.4,
-     170,
+     177,
      32.7
     ],
     "사무·학업": [
      95.7,
-     157,
+     164,
      37.5
     ],
     "게임": [
      81.6,
-     171,
+     178,
      23.9
     ],
     "영상 편집": [
      87.8,
-     171,
+     178,
      31.3
     ]
    },
@@ -9025,22 +9392,22 @@
    "scores": {
     "기본": [
      91.2,
-     171,
+     178,
      32.5
     ],
     "사무·학업": [
      98.1,
-     158,
+     165,
      37.4
     ],
     "게임": [
      79.2,
-     172,
+     179,
      22.6
     ],
     "영상 편집": [
      87.8,
-     172,
+     179,
      30.5
     ]
    },
@@ -9078,22 +9445,22 @@
    "scores": {
     "기본": [
      228.7,
-     172,
+     179,
      32.4
     ],
     "사무·학업": [
      195.0,
-     171,
+     178,
      29.6
     ],
     "게임": [
      274.4,
-     151,
+     160,
      31.2
     ],
     "영상 편집": [
      240.0,
-     170,
+     177,
      33.2
     ]
    },
@@ -9131,22 +9498,22 @@
    "scores": {
     "기본": [
      91.2,
-     173,
+     180,
      16.2
     ],
     "사무·학업": [
      98.1,
-     173,
+     180,
      18.6
     ],
     "게임": [
      79.2,
-     173,
+     180,
      11.3
     ],
     "영상 편집": [
      87.8,
-     173,
+     180,
      15.2
     ]
    },
@@ -9201,7 +9568,7 @@
    "wh": 56.0,
    "kg": 2.2,
    "os": "미포함",
-   "price": 1599000,
+   "price": 1299000,
    "channel": "ASUS 공식몰",
    "link": "https://www.asus.com/kr/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-f16-2024/",
    "gpu_type": "외장",
